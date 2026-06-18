@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de diseño (Specs admin) · Documentación Chatbot Rocket</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>window.SITE_ROOT = "../";</script>
+  <script defer src="../assets/search-index.js"></script>
+  <script defer src="../assets/app.js"></script>
+</head>
+<body class="doc-page">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <a href="../index.html" class="brand-mark" aria-label="Ir al inicio">🚀</a>
+        <div>
+          <a href="../index.html" class="brand-title">Documentación Chatbot Rocket</a>
+          <p>Guía local de estudio</p>
+        </div>
+      </div>
+      <div class="search-box">
+        <label for="docSearch">Buscar en la documentación</label>
+        <input id="docSearch" type="search" placeholder="Ej. polling, handoff, SQL" autocomplete="off">
+        <div id="searchResults" class="search-results" aria-live="polite"></div>
+      </div>
+      <nav class="doc-nav" aria-label="Documentos">
+        <section class="nav-section"><h3>Principal</h3><ul>
+<li><a class="nav-link" href="../docs/rocketchat-ai-integration.html"><span>Integración Rocket.Chat + agente IA externo</span><small>rocketchat-ai-integration.md</small></a></li>
+<li><a class="nav-link active" href="../docs/ui.html"><span>Sistema de diseño (Specs admin)</span><small>ui.md</small></a></li>
+</ul></section>
+<section class="nav-section"><h3>Onboarding</h3><ul>
+<li><a class="nav-link" href="../docs/onboard/README.html"><span>Onboarding Rocket.Chat + IA</span><small>onboard/README.md</small></a></li>
+<li><a class="nav-link" href="../docs/onboard/01-arquitectura-y-flujo.html"><span>Arquitectura Y Flujo</span><small>onboard/01-arquitectura-y-flujo.md</small></a></li>
+<li><a class="nav-link" href="../docs/onboard/02-archivos-clave.html"><span>Archivos Clave</span><small>onboard/02-archivos-clave.md</small></a></li>
+<li><a class="nav-link" href="../docs/onboard/03-configuracion-y-autenticacion.html"><span>Configuracion Y Autenticacion</span><small>onboard/03-configuracion-y-autenticacion.md</small></a></li>
+<li><a class="nav-link" href="../docs/onboard/04-base-de-datos.html"><span>Base De Datos</span><small>onboard/04-base-de-datos.md</small></a></li>
+<li><a class="nav-link" href="../docs/onboard/05-operacion-pruebas-y-diagnostico.html"><span>Operacion, Pruebas Y Diagnostico</span><small>onboard/05-operacion-pruebas-y-diagnostico.md</small></a></li>
+</ul></section>
+      </nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="crumbs"><a href="../index.html">Inicio</a><span>/</span><span>Sistema de diseño (Specs admin)</span></div>
+        <div class="top-actions">
+          <button class="theme-toggle" type="button" aria-label="Cambiar tema">Tema</button>
+        </div>
+      </header>
+
+      <main id="contenido" class="content-layout">
+        <article class="article-card">
+          <header class="page-header">
+            <p class="eyebrow">Documentación local</p>
+            <h1>Sistema de diseño (Specs admin)</h1>
+            <p class="page-subtitle">Sistema de diseño (Specs admin) Este proyecto usa Laravel Blade + Bootstrap 5 como base visual. Para mantener la coherencia de nuevas vistas seguí estos lineamientos. Layout base…</p>
+          </header>
+          <div class="article-body"><h1 id="sistema-de-diseño-specs-admin">Sistema de diseño (Specs admin)<a aria-label="Enlace a Sistema de diseño (Specs admin)" class="heading-anchor" href="#sistema-de-diseño-specs-admin">#</a></h1>
+<p>Este proyecto usa <strong>Laravel Blade + Bootstrap 5</strong> como base visual. Para mantener la coherencia de nuevas vistas seguí estos lineamientos.</p>
+<h2 id="layout-base">Layout base<a aria-label="Enlace a Layout base" class="heading-anchor" href="#layout-base">#</a></h2>
+<ul>
+<li>Usa siempre <code>@extends('layouts.app')</code> y <code>@include('partials.navbar')</code> para heredar el header, mensajes y fuentes.</li>
+<li>El <code>&lt;main&gt;</code> del layout ya incluye breadcrumbs y los scripts globales (bootstrap, jQuery, DataTables helper <code>initDTOnce</code>).</li>
+</ul>
+<h2 id="css-común">CSS común<a aria-label="Enlace a CSS común" class="heading-anchor" href="#css-común">#</a></h2>
+<ul>
+<li>El archivo <code>public/css/app.css</code> contiene las utilidades comunes: <code>.table-compact</code>, <code>.btn-icon</code>, <code>.scrollable-box</code>, tarjetas con bordes suaves, etc. Preferí usar estas clases antes que estilos inline.</li>
+<li>Para textos con acentos usá entidades HTML (<code>&amp;oacute;</code>, <code>&amp;ntilde;</code>) si el archivo Blade no está guardado explícitamente en UTF-8.</li>
+</ul>
+<h2 id="tablas-y-datatables">Tablas y DataTables<a aria-label="Enlace a Tablas y DataTables" class="heading-anchor" href="#tablas-y-datatables">#</a></h2>
+<p>Usamos DataTables con un helper JS global (<code>initDTOnce</code>). Patrón recomendado:</p>
+<pre class="blade"><code>&lt;div class="card shadow-sm"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;div class="table-responsive"&gt;
+      &lt;table id="myTable" class="table table-striped table-compact align-middle mb-0"&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th&gt;Columna&lt;/th&gt;
+            &lt;th class="table-actions text-end"&gt;Acciones&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          {{-- filas --}}
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+@push('scripts')
+&lt;script&gt;
+$(function(){
+  initDTOnce('#myTable', {
+    pageLength: 10,
+    order: [[0,'asc']],
+    language: { url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json' }
+  });
+});
+&lt;/script&gt;
+@endpush</code></pre>
+<h2 id="tarjetas-y-formularios">Tarjetas y formularios<a aria-label="Enlace a Tarjetas y formularios" class="heading-anchor" href="#tarjetas-y-formularios">#</a></h2>
+<ul>
+<li>Organizá los formularios en <code>row g-3</code> y columnas <code>col-md-*</code> para mantener el espaciado.</li>
+<li>Para tarjetas usa <code>.card</code> + <code>.card-header</code> (color definido en app.css) + contenido en <code>.list-group</code> para valores simples.</li>
+<li>Para chips seleccionables (conectividades, sensores) reutilizá la estructura de <code>resources/views/admin/specs/devices/steps/connectivity.blade.php</code> y las clases <code>.scrollable-box</code> + badges.</li>
+</ul>
+<h2 id="scripts-reutilizables">Scripts reutilizables<a aria-label="Enlace a Scripts reutilizables" class="heading-anchor" href="#scripts-reutilizables">#</a></h2>
+<ul>
+<li>Si necesitás comportamiento similar al de conectividades (chips, auto-check), revisá <code>window.setupConnectivityStep</code> en <code>resources/views/admin/specs/devices/edit.blade.php</code>.</li>
+<li>Para repetibles (pantallas/cámaras) usá <code>window.setupMultimediaStep</code> como referencia.</li>
+</ul>
+<h2 id="snippets-frecuentes">Snippets frecuentes<a aria-label="Enlace a Snippets frecuentes" class="heading-anchor" href="#snippets-frecuentes">#</a></h2>
+<ul>
+<li><strong>Botón de acción compacto</strong>: <code>&lt;button class="btn btn-sm btn-primary btn-icon"&gt;&lt;i class="bi bi-pencil"&gt;&lt;/i&gt;&lt;/button&gt;</code>.</li>
+<li><strong>Chip badge</strong>: <code>&lt;span class="badge rounded-pill bg-primary-subtle text-primary-emphasis d-inline-flex align-items-center gap-2 px-3 py-2 fw-semibold"&gt;Texto&lt;/span&gt;</code>.</li>
+</ul>
+<h2 id="checklist-al-crear-una-vista">Checklist al crear una vista<a aria-label="Enlace a Checklist al crear una vista" class="heading-anchor" href="#checklist-al-crear-una-vista">#</a></h2>
+<ol type="1">
+<li>Extender <code>layouts.app</code> y usar el navbar.</li>
+<li>Envolver contenido en <code>.card shadow-sm</code> si es una tabla o formulario independiente.</li>
+<li>Incluir tablas con <code>table table-striped table-compact align-middle</code> y registrar DataTables con <code>initDTOnce</code>.</li>
+<li>Reutilizar utilidades de <code>app.css</code> (no inventar nuevos estilos salvo necesidad justificada).</li>
+<li>Para scripts específicos, declararlos en <code>@push('scripts')</code> al final de la vista.</li>
+</ol>
+<p>Con estos pasos cualquier nueva pantalla mantiene el mismo look&amp;feel y comportamiento del resto del sistema.</p>
+</div><p class="source-note">Fuente Markdown: <code>ui.md</code></p><nav class="pager" aria-label="Documentos anterior y siguiente">
+<a class="pager-link" href="../docs/rocketchat-ai-integration.html"><span>Anterior</span><strong>Integración Rocket.Chat + agente IA externo</strong></a>
+<a class="pager-link next" href="../docs/onboard/README.html"><span>Siguiente</span><strong>Onboarding Rocket.Chat + IA</strong></a>
+</nav>
+        </article>
+
+        <aside class="toc-panel" aria-label="Índice de secciones">
+          <div class="toc-sticky">
+            <h2>En esta página</h2>
+            <ol class="toc-list">
+<li class="toc-level-2"><a href="#layout-base">Layout base</a></li>
+<li class="toc-level-2"><a href="#css-común">CSS común</a></li>
+<li class="toc-level-2"><a href="#tablas-y-datatables">Tablas y DataTables</a></li>
+<li class="toc-level-2"><a href="#tarjetas-y-formularios">Tarjetas y formularios</a></li>
+<li class="toc-level-2"><a href="#scripts-reutilizables">Scripts reutilizables</a></li>
+<li class="toc-level-2"><a href="#snippets-frecuentes">Snippets frecuentes</a></li>
+<li class="toc-level-2"><a href="#checklist-al-crear-una-vista">Checklist al crear una vista</a></li>
+</ol>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

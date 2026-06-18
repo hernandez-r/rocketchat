@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integración Rocket.Chat + agente IA externo · Documentación Chatbot Rocket</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>window.SITE_ROOT = "../";</script>
+  <script defer src="../assets/search-index.js"></script>
+  <script defer src="../assets/app.js"></script>
+</head>
+<body class="doc-page">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <a href="../index.html" class="brand-mark" aria-label="Ir al inicio">🚀</a>
+        <div>
+          <a href="../index.html" class="brand-title">Documentación Chatbot Rocket</a>
+          <p>Guía local de estudio</p>
+        </div>
+      </div>
+      <div class="search-box">
+        <label for="docSearch">Buscar en la documentación</label>
+        <input id="docSearch" type="search" placeholder="Ej. polling, handoff, SQL" autocomplete="off">
+        <div id="searchResults" class="search-results" aria-live="polite"></div>
+      </div>
+      <nav class="doc-nav" aria-label="Documentos">
+        <section class="nav-section"><h3>Principal</h3><ul>
+<li><a class="nav-link active" href="../docs/rocketchat-ai-integration.html"><span>Integración Rocket.Chat + agente IA externo</span><small>rocketchat-ai-integration.md</small></a></li>
+<li><a class="nav-link" href="../docs/ui.html"><span>Sistema de diseño (Specs admin)</span><small>ui.md</small></a></li>
+</ul></section>
+<section class="nav-section"><h3>Onboarding</h3><ul>
+<li><a class="nav-link" href="../docs/onboard/README.html"><span>Onboarding Rocket.Chat + IA</span><small>onboard/README.md</small></a></li>
+<li><a class="nav-link" href="../docs/onboard/01-arquitectura-y-flujo.html"><span>Arquitectura Y Flujo</span><small>onboard/01-arquitectura-y-flujo.md</small></a></li>
+<li><a class="nav-link" href="../docs/onboard/02-archivos-clave.html"><span>Archivos Clave</span><small>onboard/02-archivos-clave.md</small></a></li>
+<li><a class="nav-link" href="../docs/onboard/03-configuracion-y-autenticacion.html"><span>Configuracion Y Autenticacion</span><small>onboard/03-configuracion-y-autenticacion.md</small></a></li>
+<li><a class="nav-link" href="../docs/onboard/04-base-de-datos.html"><span>Base De Datos</span><small>onboard/04-base-de-datos.md</small></a></li>
+<li><a class="nav-link" href="../docs/onboard/05-operacion-pruebas-y-diagnostico.html"><span>Operacion, Pruebas Y Diagnostico</span><small>onboard/05-operacion-pruebas-y-diagnostico.md</small></a></li>
+</ul></section>
+      </nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="crumbs"><a href="../index.html">Inicio</a><span>/</span><span>Integración Rocket.Chat + agente IA externo</span></div>
+        <div class="top-actions">
+          <button class="theme-toggle" type="button" aria-label="Cambiar tema">Tema</button>
+        </div>
+      </header>
+
+      <main id="contenido" class="content-layout">
+        <article class="article-card">
+          <header class="page-header">
+            <p class="eyebrow">Documentación local</p>
+            <h1>Integración Rocket.Chat + agente IA externo</h1>
+            <p class="page-subtitle">Integración Rocket.Chat + agente IA externo Nota de mantenimiento: para onboarding tecnico completo usar tambien docs/rocketchat-onboarding/ . Esa carpeta documenta el flujo actual, archivos clave, configuracion, base de…</p>
+          </header>
+          <div class="article-body"><h1 id="integración-rocketchat--agente-ia-externo">Integración Rocket.Chat + agente IA externo<a aria-label="Enlace a Integración Rocket.Chat + agente IA externo" class="heading-anchor" href="#integración-rocketchat--agente-ia-externo">#</a></h1>
+<blockquote>
+<p>Nota de mantenimiento: para onboarding tecnico completo usar tambien <code>docs/rocketchat-onboarding/</code>. Esa carpeta documenta el flujo actual, archivos clave, configuracion, base de datos y diagnostico.</p>
+</blockquote>
+<h2 id="1-objetivo">1. Objetivo<a aria-label="Enlace a 1. Objetivo" class="heading-anchor" href="#1-objetivo">#</a></h2>
+<p>El chat embebido usa Rocket.Chat como canal de conversación, pero la primera atención la realiza un agente IA externo. La intranet ya autentica al usuario, por lo que la conversación local se asocia al <code>id</code> interno del usuario de intranet, a una sala de Rocket.Chat y a un thread de la API IA. Para la API IA se usa el <code>username</code> CAS/Laravel como <code>user_id</code>.</p>
+<p>La versión actual es mínima: no usa streaming, métricas avanzadas, colas, scoring ni detección semántica.</p>
+<h2 id="2-arquitectura-simple">2. Arquitectura simple<a aria-label="Enlace a 2. Arquitectura simple" class="heading-anchor" href="#2-arquitectura-simple">#</a></h2>
+<ul>
+<li><code>App\Services\Chat\AiAgentClient</code>: llama a la API IA externa.</li>
+<li><code>App\Services\Chat\ChatConversationService</code>: crea/recupera conversaciones, guarda mensajes, cierra conversaciones y centraliza la derivación humana.</li>
+<li><code>App\Services\RocketChatService</code>: encapsula llamadas REST a Rocket.Chat.</li>
+<li><code>App\Services\Chat\ChatMessageHandler</code>: procesa mensajes de usuario, detecta comandos explícitos y publica respuestas IA.</li>
+<li><code>App\Services\Chat\ChatPollingService</code>: lee mensajes nuevos desde Rocket.Chat.</li>
+<li><code>App\Http\Controllers\ChatController</code>: expone endpoints del widget, captura de sala, encuesta y botón de handoff.</li>
+</ul>
+<h2 id="3-flujo-de-mensajes">3. Flujo de mensajes<a aria-label="Enlace a 3. Flujo de mensajes" class="heading-anchor" href="#3-flujo-de-mensajes">#</a></h2>
+<ol type="1">
+<li>El usuario logueado abre el chat embebido.</li>
+<li>El widget configura el visitante Rocket.Chat con nombre/email y conserva localmente el <code>id</code> interno de intranet y el <code>username</code> para sincronizar la sala con Laravel.</li>
+<li>Al identificar una sala, el backend crea o recupera <code>chat_conversations</code>.</li>
+<li>En una conversación nueva, el backend guarda la sala localmente sin llamar todavía a la IA. Si <code>ROCKETCHAT_ASSIGN_AI_AGENT_ON_CAPTURE=true</code>, intenta asignar la sala al agente/departamento IA de Rocket.Chat.</li>
+<li>Laravel lee mensajes nuevos desde Rocket.Chat por polling con <code>chat:poll-rocketchat</code>.</li>
+<li>Si <code>handler_type = ai</code>, el backend asegura el usuario/thread IA usando <code>ai_user_id</code> con <code>/user/create/{input_user_id}</code> y <code>/user/new_thread/{input_user_id}</code>, y luego llama a <code>/chat/invoke/</code>.</li>
+<li>El campo <code>content</code> de la respuesta IA se publica en Rocket.Chat.</li>
+<li>Si se solicita humano por botón o comando, <code>handler_type</code> pasa a <code>human</code> y ya no se llama a la IA.</li>
+</ol>
+<h2 id="4-endpoints-ia-usados">4. Endpoints IA usados<a aria-label="Enlace a 4. Endpoints IA usados" class="heading-anchor" href="#4-endpoints-ia-usados">#</a></h2>
+<ul>
+<li><code>GET /health</code></li>
+<li><code>POST /user/create/{input_user_id}</code></li>
+<li><code>POST /user/new_thread/{input_user_id}</code></li>
+<li><code>POST /chat/invoke/</code></li>
+</ul>
+<p>Payload enviado a <code>/chat/invoke/</code>:</p>
+<pre class="json"><code>{
+  "message": "texto del usuario",
+  "thread_id": "uuid-del-thread",
+  "user_id": "username-cas-del-usuario"
+}</code></pre>
+<p>Identidad usada:</p>
+<ul>
+<li><code>chat_conversations.intranet_user_id</code>: ID local de Laravel, por ejemplo <code>3</code>.</li>
+<li><code>chat_conversations.ai_user_id</code>: <code>username</code> CAS/Laravel, por ejemplo <code>e177008</code>.</li>
+<li><code>chat_conversations.ai_thread_id</code>: UUID devuelto por <code>/user/new_thread/{ai_user_id}</code>.</li>
+</ul>
+<p>Respuesta esperada:</p>
+<pre class="json"><code>{
+  "type": "ai",
+  "content": "respuesta del agente IA"
+}</code></pre>
+<h2 id="5-tablas-sql">5. Tablas SQL<a aria-label="Enlace a 5. Tablas SQL" class="heading-anchor" href="#5-tablas-sql">#</a></h2>
+<p>El archivo <code>sql_rocketchat.sql</code> recrea sólo:</p>
+<ul>
+<li><code>chat_conversations</code></li>
+<li><code>chat_messages</code></li>
+</ul>
+<p>Para instancias donde <code>livechat/messages/{rid}</code> no esta disponible, <code>chat_conversations</code> guarda <code>rocket_visitor_token</code> y el polling usa <code>livechat/messages.history/{rid}</code> como fallback.</p>
+<p>También elimina tablas anteriores no usadas en esta versión mínima:</p>
+<ul>
+<li><code>chat_ai_events</code></li>
+<li><code>chat_ai_interactions</code></li>
+<li><code>chat_conversation_ai_stats</code></li>
+<li><code>chat_transfers</code></li>
+<li><code>chat_agents</code></li>
+<li><code>chat_visitors</code></li>
+<li><code>chat_departments</code></li>
+</ul>
+<p>No hay migraciones Laravel para este módulo.</p>
+<h2 id="6-estados">6. Estados<a aria-label="Enlace a 6. Estados" class="heading-anchor" href="#6-estados">#</a></h2>
+<p><code>chat_conversations.handler_type</code>:</p>
+<ul>
+<li><code>ai</code>: los mensajes normales se envían a la IA.</li>
+<li><code>human</code>: la IA queda desactivada para esa conversación.</li>
+</ul>
+<p><code>chat_conversations.status</code>:</p>
+<ul>
+<li><code>open</code>: conversación activa.</li>
+<li><code>closed</code>: conversación cerrada desde evento de fin o encuesta.</li>
+</ul>
+<h2 id="7-derivación-humana">7. Derivación humana<a aria-label="Enlace a 7. Derivación humana" class="heading-anchor" href="#7-derivación-humana">#</a></h2>
+<p>La derivación está centralizada en:</p>
+<pre class="php"><code>ChatConversationService::requestHumanHandoff($conversation, $reason)</code></pre>
+<p>Disparadores soportados:</p>
+<ul>
+<li>Botón <code>Hablar con agente humano</code>.</li>
+<li>Comandos exactos: <code>/humano</code>, <code>/agente</code>, <code>/soporte</code>.</li>
+<li>Cualquier controlador/servicio que invoque <code>requestHumanHandoff</code>.</li>
+</ul>
+<p>No se usa NLP ni clasificación IA para derivar.</p>
+<p>Cuando se solicita derivación, el sistema publica en la sala un bloque <code>Contexto para agente humano</code> con los últimos mensajes entre usuario e IA. Esto permite que el agente humano vea qué se habló antes de tomar la conversación.</p>
+<p>El mensaje de contexto se genera desde <code>chat_messages</code>; no usa otra llamada a la IA ni crea tablas adicionales.</p>
+<h2 id="8-polling-de-rocketchat">8. Polling de Rocket.Chat<a aria-label="Enlace a 8. Polling de Rocket.Chat" class="heading-anchor" href="#8-polling-de-rocketchat">#</a></h2>
+<p>La integración procesa mensajes mediante polling saliente desde Laravel hacia Rocket.Chat:</p>
+<pre class="bash"><code>php artisan chat:poll-rocketchat --loop</code></pre>
+<p>Para una ejecución puntual:</p>
+<pre class="bash"><code>php artisan chat:poll-rocketchat --cycles=1</code></pre>
+<p>El polling:</p>
+<ol type="1">
+<li>Busca conversaciones <code>open</code> con <code>handler_type = ai</code>.</li>
+<li>Lee mensajes con <code>GET /api/v1/livechat/messages/{rid}</code>.</li>
+<li>Si ese endpoint no existe o devuelve error en la instancia, usa fallback <code>GET /api/v1/livechat/messages.history/{rid}</code> con <code>rocket_visitor_token</code>.</li>
+<li>Procesa sólo mensajes del visitante.</li>
+<li>Evita duplicados con <code>chat_messages.rocket_message_id</code>.</li>
+<li>Reutiliza <code>ChatMessageHandler</code>, por lo que el flujo IA y handoff queda centralizado.</li>
+</ol>
+<p>Por defecto el polling usa <code>ROCKETCHAT_POLLING_SLEEP_SECONDS=45</code>, <code>ROCKETCHAT_POLLING_BATCH_SIZE=1</code> y <code>ROCKETCHAT_POLLING_MESSAGE_COUNT=10</code>. Esto reduce la probabilidad de <code>HTTP 429</code> en Rocket.Chat. Si Rocket.Chat devuelve <code>429</code>, el comando respeta el tiempo de espera informado por la API antes del siguiente ciclo.</p>
+<p>Requisitos Rocket.Chat:</p>
+<ul>
+<li><code>ROCKETCHAT_AUTH_TOKEN</code> y <code>ROCKETCHAT_USER_ID</code> deben pertenecer a un usuario/bot con permiso para leer salas livechat (<code>view-l-room</code>).</li>
+<li>Para que las respuestas aparezcan como el bot real, <code>ROCKETCHAT_AUTH_TOKEN</code> y <code>ROCKETCHAT_USER_ID</code> deberían pertenecer al usuario <code>RocketChatIA</code>. <code>ROCKETCHAT_AI_AGENT_DISPLAY_NAME</code> es opcional; si se usa alias, Rocket.Chat exige permiso <code>message-impersonate</code>.</li>
+<li>Para evitar que el visitante quede en cola, crear un usuario Rocket.Chat dedicado a la IA, darle rol de Omnichannel/Livechat Agent, asociarlo al departamento inicial y dejarlo disponible para tomar chats.</li>
+<li>En Rocket.Chat, el departamento inicial del widget debería ser el departamento IA, no el departamento humano final. La derivación humana se hace después con <code>ROCKETCHAT_HUMAN_DEPARTMENT_ID</code>.</li>
+</ul>
+<p>Configuración recomendada de Rocket.Chat:</p>
+<ol type="1">
+<li>Crear usuario/agente <code>asistente-ia</code>.</li>
+<li>Asignarle rol de Livechat Agent.</li>
+<li>Asociarlo al departamento IA usado por el widget.</li>
+<li>Marcarlo como disponible para Omnichannel.</li>
+<li>Configurar <code>ROCKETCHAT_DEFAULT_DEPARTMENT_ID</code> con el departamento IA.</li>
+<li>Configurar <code>ROCKETCHAT_HUMAN_DEPARTMENT_ID</code> con <code>Mesa de ayuda</code> o su <code>_id</code>.</li>
+<li>Opcionalmente configurar <code>ROCKETCHAT_AI_AGENT_USER_ID</code> y <code>ROCKETCHAT_ASSIGN_AI_AGENT_ON_CAPTURE=true</code> para que Laravel intente transferir/asignar la sala al agente IA al capturarla.</li>
+</ol>
+<p>Flujo operativo esperado:</p>
+<ol type="1">
+<li>El primer mensaje del visitante entra al departamento <code>AtencionIA</code>.</li>
+<li><code>RocketChatIA</code> es el único agente de ese departamento y toma la sala.</li>
+<li>Laravel lee los mensajes por polling, invoca la API IA y publica la respuesta usando el token del bot <code>RocketChatIA</code>.</li>
+<li>Al tocar <code>Hablar con agente humano</code>, Laravel pasa <code>handler_type</code> a <code>human</code> y transfiere la sala al departamento <code>Mesa de ayuda</code>.</li>
+<li>Desde ese momento la sala queda en el flujo/cola normal de atención humana y Laravel deja de llamar a la IA.</li>
+</ol>
+<p>Endpoints Rocket.Chat usados para polling y publicación:</p>
+<ul>
+<li><code>GET /api/v1/livechat/messages/{rid}</code></li>
+<li><code>GET /api/v1/livechat/messages.history/{rid}</code></li>
+<li><code>POST /api/v1/chat.postMessage</code></li>
+<li><code>POST /api/v1/livechat/room.forward</code> si se habilita asignación inicial al bot o derivación humana.</li>
+</ul>
+<p>Referencias Rocket.Chat:</p>
+<ul>
+<li><code>livechat/messages/{rid}</code> requiere headers de autenticación y permiso <code>view-l-room</code>.</li>
+<li><code>livechat/messages.history/{rid}</code> requiere el token del visitante como query param <code>token</code>; por eso se guarda <code>chat_conversations.rocket_visitor_token</code>.</li>
+<li><code>chat.postMessage</code> permite <code>alias</code>, pero sólo si el usuario tiene permiso <code>message-impersonate</code>.</li>
+<li>Si la API IA devuelve imagenes en <code>sql_tool_response[].image</code>, se agregan al texto como Markdown <code>![Paso N](url)</code> y se publica con <code>parseUrls=false</code>. No se usan attachments para evitar duplicados y preservar el orden texto-imagen.</li>
+</ul>
+<p>Para diagnosticar una respuesta cruda de la API IA:</p>
+<pre class="bash"><code>php artisan chat:ai-invoke-raw --user=e177008 "mensaje que dispara imagen"</code></pre>
+<p>El comando crea un thread nuevo si no se pasa <code>--thread</code>. Para reutilizar uno existente:</p>
+<pre class="bash"><code>php artisan chat:ai-invoke-raw --user=e177008 --thread=uuid-del-thread "mensaje"</code></pre>
+<h2 id="9-cómo-probar-manualmente">9. Cómo probar manualmente<a aria-label="Enlace a 9. Cómo probar manualmente" class="heading-anchor" href="#9-cómo-probar-manualmente">#</a></h2>
+<ol type="1">
+<li>Ejecutar el SQL de <code>sql_rocketchat.sql</code> en la base de prueba.</li>
+<li>Configurar las variables de entorno.</li>
+<li>Confirmar que <code>GET {AI_AGENT_BASE_URL}/health</code> responde correctamente.</li>
+<li>Iniciar sesión en la intranet y abrir el chat.</li>
+<li>Iniciar una sala Rocket.Chat desde el widget.</li>
+<li>Verificar que se crea una fila en <code>chat_conversations</code> con <code>handler_type = ai</code>.</li>
+<li>Ejecutar <code>php artisan chat:poll-rocketchat --loop</code>.</li>
+<li>Enviar un mensaje normal desde el widget y verificar:
+<ul>
+<li>se guarda un mensaje <code>sender_type = user</code>;</li>
+<li>se llama a <code>/chat/invoke/</code>;</li>
+<li>la respuesta se publica en Rocket.Chat;</li>
+<li>se guarda un mensaje <code>sender_type = ai</code>.</li>
+</ul></li>
+<li>Enviar <code>/humano</code> o usar el botón.</li>
+<li>Verificar que <code>handler_type = human</code>, se publica <code>Te voy a derivar con un agente humano.</code>, se agrega el contexto para el agente humano y no se invoca más la IA.</li>
+</ol>
+<h2 id="10-variables-de-entorno">10. Variables de entorno<a aria-label="Enlace a 10. Variables de entorno" class="heading-anchor" href="#10-variables-de-entorno">#</a></h2>
+<pre class="env"><code>AI_AGENT_BASE_URL=
+AI_AGENT_API_KEY=
+AI_AGENT_TIMEOUT_SECONDS=30
+AI_AGENT_VERIFY_SSL=false
+AI_AGENT_UNAVAILABLE_MESSAGE="Estoy teniendo una demora para responder. Por favor intentá nuevamente en unos instantes."
+
+ROCKETCHAT_BASE_URL=
+ROCKETCHAT_AUTH_TOKEN=
+ROCKETCHAT_USER_ID=
+ROCKETCHAT_DEFAULT_DEPARTMENT_ID=
+ROCKETCHAT_HUMAN_DEPARTMENT_ID=
+ROCKETCHAT_AI_DEPARTMENT_ID=
+ROCKETCHAT_AI_AGENT_USER_ID=
+ROCKETCHAT_ASSIGN_AI_AGENT_ON_CAPTURE=false
+ROCKETCHAT_TIMEOUT=30
+ROCKETCHAT_VERIFY_SSL=false
+ROCKETCHAT_WIDGET_ENABLED=true
+ROCKETCHAT_POLLING_ENABLED=false
+ROCKETCHAT_POLLING_SLEEP_SECONDS=45
+ROCKETCHAT_POLLING_BATCH_SIZE=1
+ROCKETCHAT_POLLING_MESSAGE_COUNT=10
+ROCKETCHAT_AI_AGENT_DISPLAY_NAME=
+ROCKETCHAT_HANDOFF_CONTEXT_MESSAGE_LIMIT=12</code></pre>
+<p><code>AI_AGENT_API_KEY</code> se envia a la API IA como header <code>x-api-key</code>.</p>
+<p>Si <code>/chat/invoke/</code> devuelve error o timeout, se publica <code>AI_AGENT_UNAVAILABLE_MESSAGE</code> en Rocket.Chat como respuesta visible y se registra el fallo en logs. No se reintenta automáticamente en esta versión.</p>
+<p><code>ROCKETCHAT_DEFAULT_DEPARTMENT_ID</code> es el departamento inicial del widget. Para esta arquitectura debería apuntar al departamento IA o al departamento donde está el agente bot.</p>
+<p><code>ROCKETCHAT_AI_AGENT_USER_ID</code> es el <code>_id</code> del usuario Rocket.Chat que oficia de agente bot. Si <code>ROCKETCHAT_ASSIGN_AI_AGENT_ON_CAPTURE=true</code>, el backend llama a <code>livechat/room.forward</code> con ese usuario cuando crea la conversación local.</p>
+<p><code>ROCKETCHAT_AI_DEPARTMENT_ID</code> es opcional. Si se configura junto con <code>ROCKETCHAT_AI_AGENT_USER_ID</code>, se envía también como <code>departmentId</code> en la asignación inicial. Puede ser el <code>_id</code> del departamento IA; para local también se intenta resolver por nombre exacto.</p>
+<p><code>ROCKETCHAT_HUMAN_DEPARTMENT_ID</code> es opcional. Si está vacío, el sistema cambia la conversación a modo humano y publica el mensaje, pero no ejecuta transferencia de departamento. Si se configura, debe ser el <code>_id</code> del departamento de Rocket.Chat; como ayuda para local, el servicio intenta resolver un nombre exacto como <code>Mesa de ayuda</code> contra <code>GET /api/v1/livechat/department</code>.</p>
+<h2 id="11-pendientes">11. Pendientes<a aria-label="Enlace a 11. Pendientes" class="heading-anchor" href="#11-pendientes">#</a></h2>
+<ul>
+<li>Confirmar el formato exacto del <code>thread_id</code> si la API IA devuelve otra estructura.</li>
+<li>Ajustar <code>RocketChatService::assignToHuman()</code> si la instancia usa otro endpoint o payload de transferencia.</li>
+<li>Agregar streaming mediante <code>/chat/stream</code>.</li>
+<li>Agregar métricas y auditoría en tablas separadas.</li>
+<li>Agregar pruebas automatizadas con clientes HTTP fakeados.</li>
+<li>Evaluar si el contexto para el agente humano debe publicarse como mensaje visible o integrarse a notas internas de Omnichannel si la instancia lo soporta.</li>
+</ul>
+</div><p class="source-note">Fuente Markdown: <code>rocketchat-ai-integration.md</code></p><nav class="pager" aria-label="Documentos anterior y siguiente">
+<span></span>
+<a class="pager-link next" href="../docs/ui.html"><span>Siguiente</span><strong>Sistema de diseño (Specs admin)</strong></a>
+</nav>
+        </article>
+
+        <aside class="toc-panel" aria-label="Índice de secciones">
+          <div class="toc-sticky">
+            <h2>En esta página</h2>
+            <ol class="toc-list">
+<li class="toc-level-2"><a href="#1-objetivo">1. Objetivo</a></li>
+<li class="toc-level-2"><a href="#2-arquitectura-simple">2. Arquitectura simple</a></li>
+<li class="toc-level-2"><a href="#3-flujo-de-mensajes">3. Flujo de mensajes</a></li>
+<li class="toc-level-2"><a href="#4-endpoints-ia-usados">4. Endpoints IA usados</a></li>
+<li class="toc-level-2"><a href="#5-tablas-sql">5. Tablas SQL</a></li>
+<li class="toc-level-2"><a href="#6-estados">6. Estados</a></li>
+<li class="toc-level-2"><a href="#7-derivación-humana">7. Derivación humana</a></li>
+<li class="toc-level-2"><a href="#8-polling-de-rocketchat">8. Polling de Rocket.Chat</a></li>
+<li class="toc-level-2"><a href="#9-cómo-probar-manualmente">9. Cómo probar manualmente</a></li>
+<li class="toc-level-2"><a href="#10-variables-de-entorno">10. Variables de entorno</a></li>
+<li class="toc-level-2"><a href="#11-pendientes">11. Pendientes</a></li>
+</ol>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

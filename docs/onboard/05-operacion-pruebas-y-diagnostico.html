@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operacion, Pruebas Y Diagnostico · Documentación Chatbot Rocket</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script>window.SITE_ROOT = "../../";</script>
+  <script defer src="../../assets/search-index.js"></script>
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body class="doc-page">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <a href="../../index.html" class="brand-mark" aria-label="Ir al inicio">🚀</a>
+        <div>
+          <a href="../../index.html" class="brand-title">Documentación Chatbot Rocket</a>
+          <p>Guía local de estudio</p>
+        </div>
+      </div>
+      <div class="search-box">
+        <label for="docSearch">Buscar en la documentación</label>
+        <input id="docSearch" type="search" placeholder="Ej. polling, handoff, SQL" autocomplete="off">
+        <div id="searchResults" class="search-results" aria-live="polite"></div>
+      </div>
+      <nav class="doc-nav" aria-label="Documentos">
+        <section class="nav-section"><h3>Principal</h3><ul>
+<li><a class="nav-link" href="../../docs/rocketchat-ai-integration.html"><span>Integración Rocket.Chat + agente IA externo</span><small>rocketchat-ai-integration.md</small></a></li>
+<li><a class="nav-link" href="../../docs/ui.html"><span>Sistema de diseño (Specs admin)</span><small>ui.md</small></a></li>
+</ul></section>
+<section class="nav-section"><h3>Onboarding</h3><ul>
+<li><a class="nav-link" href="../../docs/onboard/README.html"><span>Onboarding Rocket.Chat + IA</span><small>onboard/README.md</small></a></li>
+<li><a class="nav-link" href="../../docs/onboard/01-arquitectura-y-flujo.html"><span>Arquitectura Y Flujo</span><small>onboard/01-arquitectura-y-flujo.md</small></a></li>
+<li><a class="nav-link" href="../../docs/onboard/02-archivos-clave.html"><span>Archivos Clave</span><small>onboard/02-archivos-clave.md</small></a></li>
+<li><a class="nav-link" href="../../docs/onboard/03-configuracion-y-autenticacion.html"><span>Configuracion Y Autenticacion</span><small>onboard/03-configuracion-y-autenticacion.md</small></a></li>
+<li><a class="nav-link" href="../../docs/onboard/04-base-de-datos.html"><span>Base De Datos</span><small>onboard/04-base-de-datos.md</small></a></li>
+<li><a class="nav-link active" href="../../docs/onboard/05-operacion-pruebas-y-diagnostico.html"><span>Operacion, Pruebas Y Diagnostico</span><small>onboard/05-operacion-pruebas-y-diagnostico.md</small></a></li>
+</ul></section>
+      </nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="crumbs"><a href="../../index.html">Inicio</a><span>/</span><span>Operacion, Pruebas Y Diagnostico</span></div>
+        <div class="top-actions">
+          <button class="theme-toggle" type="button" aria-label="Cambiar tema">Tema</button>
+        </div>
+      </header>
+
+      <main id="contenido" class="content-layout">
+        <article class="article-card">
+          <header class="page-header">
+            <p class="eyebrow">Documentación local</p>
+            <h1>Operacion, Pruebas Y Diagnostico</h1>
+            <p class="page-subtitle">Operacion, Pruebas Y Diagnostico Logs Log Laravel: docker compose exec comunidad tail -f storage/logs/laravel.log Mensajes relevantes: captureRoom: sala Rocket.Chat capturada ChatMessageHandler: invocando agente IA ChatMessageHandler: respuesta IA publicada…</p>
+          </header>
+          <div class="article-body"><h1 id="operacion-pruebas-y-diagnostico">Operacion, Pruebas Y Diagnostico<a aria-label="Enlace a Operacion, Pruebas Y Diagnostico" class="heading-anchor" href="#operacion-pruebas-y-diagnostico">#</a></h1>
+<h2 id="logs">Logs<a aria-label="Enlace a Logs" class="heading-anchor" href="#logs">#</a></h2>
+<p>Log Laravel:</p>
+<pre class="bash"><code>docker compose exec comunidad tail -f storage/logs/laravel.log</code></pre>
+<p>Mensajes relevantes:</p>
+<ul>
+<li><code>captureRoom: sala Rocket.Chat capturada</code></li>
+<li><code>ChatMessageHandler: invocando agente IA</code></li>
+<li><code>ChatMessageHandler: respuesta IA publicada en Rocket.Chat</code></li>
+<li><code>ChatMessageHandler: no se pudo obtener respuesta IA</code></li>
+<li><code>ChatPollingService: no se pudieron leer mensajes de Rocket.Chat</code></li>
+<li><code>No se pudo ejecutar la transferencia humana en Rocket.Chat</code></li>
+</ul>
+<h2 id="polling">Polling<a aria-label="Enlace a Polling" class="heading-anchor" href="#polling">#</a></h2>
+<p>Ejecutar una pasada:</p>
+<pre class="bash"><code>docker compose exec comunidad php artisan chat:poll-rocketchat --cycles=1 --force</code></pre>
+<p>Ejecutar loop:</p>
+<pre class="bash"><code>docker compose exec -d comunidad php artisan chat:poll-rocketchat --loop</code></pre>
+<p>Ver si ya hay polling activo:</p>
+<pre class="bash"><code>docker compose exec comunidad sh -lc 'ps -ef | grep "chat:poll-rocketchat" | grep -v grep || true'</code></pre>
+<p>Reiniciar polling:</p>
+<pre class="bash"><code>docker compose exec comunidad pkill -f chat:poll-rocketchat
+docker compose exec -d comunidad php artisan chat:poll-rocketchat --loop</code></pre>
+<p>La salida del comando muestra:</p>
+<pre class="text"><code>rooms=&lt;n&gt; seen=&lt;n&gt; processed=&lt;n&gt; skipped=&lt;n&gt; failed=&lt;n&gt; rate_limited=&lt;n&gt; retry_after=&lt;n&gt;s</code></pre>
+<p>Interpretacion:</p>
+<ul>
+<li><code>rooms=0</code>: no hay conversaciones abiertas en modo IA con token visitante.</li>
+<li><code>seen=0</code>: Rocket.Chat no devolvio mensajes para esas salas.</li>
+<li><code>processed=0</code> y <code>skipped&gt;0</code>: mensajes duplicados, mensajes no visitante o mensajes vacios.</li>
+<li><code>failed&gt;0</code>: revisar logs.</li>
+<li><code>rate_limited&gt;0</code>: Rocket.Chat devolvio <code>429</code>; subir <code>ROCKETCHAT_POLLING_SLEEP_SECONDS</code> o bajar batch.</li>
+</ul>
+<h2 id="prueba-directa-de-api-ia">Prueba directa de API IA<a aria-label="Enlace a Prueba directa de API IA" class="heading-anchor" href="#prueba-directa-de-api-ia">#</a></h2>
+<p>Sin pasar por widget ni Rocket.Chat:</p>
+<pre class="bash"><code>docker compose exec comunidad php artisan chat:ai-invoke-raw --user=usuario-cas "mensaje de prueba"</code></pre>
+<p>Con thread existente:</p>
+<pre class="bash"><code>docker compose exec comunidad php artisan chat:ai-invoke-raw --user=usuario-cas --thread=uuid-del-thread "mensaje de prueba"</code></pre>
+<p>Usar esto para revisar el JSON crudo, especialmente respuestas con imagenes.</p>
+<h2 id="validar-autenticacion-rocketchat">Validar autenticacion Rocket.Chat<a aria-label="Enlace a Validar autenticacion Rocket.Chat" class="heading-anchor" href="#validar-autenticacion-rocketchat">#</a></h2>
+<p>Sin mostrar tokens:</p>
+<pre class="bash"><code>docker compose exec comunidad php artisan tinker --execute='$rc=app(App\Services\RocketChatService::class); $me=$rc-&gt;makeRequest("GET","me"); echo json_encode(["username"=&gt;$me["username"] ?? ($me["user"]["username"] ?? null),"name"=&gt;$me["name"] ?? ($me["user"]["name"] ?? null)], JSON_UNESCAPED_UNICODE).PHP_EOL;'</code></pre>
+<p>Si devuelve <code>401</code>, revisar:</p>
+<ul>
+<li><code>ROCKETCHAT_AUTH_TOKEN</code>;</li>
+<li><code>ROCKETCHAT_USER_ID</code>;</li>
+<li>que ambos pertenezcan al mismo usuario;</li>
+<li>que el PAT no haya expirado o sido revocado.</li>
+</ul>
+<h2 id="validar-captura-de-sala">Validar captura de sala<a aria-label="Enlace a Validar captura de sala" class="heading-anchor" href="#validar-captura-de-sala">#</a></h2>
+<p>En navegador, consola esperada:</p>
+<pre class="text"><code>[RC] Chat iniciado - capturando roomId via backend
+[RC] roomId capturado via backend (...): &lt;rid&gt;</code></pre>
+<p>En logs Laravel:</p>
+<pre class="text"><code>captureRoom: sala Rocket.Chat capturada</code></pre>
+<p>Si no aparece:</p>
+<ul>
+<li>revisar que el usuario este autenticado en intranet;</li>
+<li>revisar que <code>ROCKETCHAT_BASE_URL</code> apunte al servidor correcto;</li>
+<li>revisar que el widget este cargando <code>/livechat/rocketchat-livechat.min.js</code>;</li>
+<li>revisar horario comercial y disponibilidad del departamento/agente en Rocket.Chat;</li>
+<li>revisar que el departamento inicial exista y tenga agente disponible.</li>
+</ul>
+<h2 id="validar-respuesta-ia-desde-widget">Validar respuesta IA desde widget<a aria-label="Enlace a Validar respuesta IA desde widget" class="heading-anchor" href="#validar-respuesta-ia-desde-widget">#</a></h2>
+<ol type="1">
+<li>Iniciar chat desde widget.</li>
+<li>Confirmar fila nueva en <code>chat_conversations</code>.</li>
+<li>Ejecutar polling o confirmar que el loop esta activo.</li>
+<li>Escribir mensaje desde widget.</li>
+<li>Revisar logs:</li>
+</ol>
+<pre class="text"><code>ChatMessageHandler: invocando agente IA
+ChatMessageHandler: respuesta IA publicada en Rocket.Chat</code></pre>
+<ol start="6" type="1">
+<li>Confirmar filas <code>sender_type=user</code> y <code>sender_type=ai</code> en <code>chat_messages</code>.</li>
+</ol>
+<h2 id="handoff-humano">Handoff humano<a aria-label="Enlace a Handoff humano" class="heading-anchor" href="#handoff-humano">#</a></h2>
+<p>Formas soportadas:</p>
+<ul>
+<li>boton flotante;</li>
+<li>mensaje exacto <code>/humano</code>;</li>
+<li>mensaje exacto <code>/agente</code>;</li>
+<li>mensaje exacto <code>/soporte</code>.</li>
+</ul>
+<p>Resultado esperado:</p>
+<ul>
+<li><code>handler_type=human</code>;</li>
+<li>mensaje visible <code>Te voy a derivar con un agente humano.</code>;</li>
+<li>mensaje visible de contexto para agente humano;</li>
+<li>transferencia a <code>ROCKETCHAT_HUMAN_DEPARTMENT_ID</code> si esta configurado;</li>
+<li>no se invoca mas la IA para esa conversacion.</li>
+</ul>
+<p>Si Rocket.Chat responde:</p>
+<pre class="text"><code>error-forwarding-department-target-not-allowed</code></pre>
+<p>Revisar permisos de transferencia y configuracion de departamentos en Rocket.Chat. El backend igual deja la conversacion local en modo humano, pero puede no mover la sala de departamento.</p>
+<h2 id="errores-frecuentes">Errores frecuentes<a aria-label="Enlace a Errores frecuentes" class="heading-anchor" href="#errores-frecuentes">#</a></h2>
+<h3 id="ai_agent_base_url-no-esta-configurada"><code>AI_AGENT_BASE_URL no esta configurada</code><a aria-label="Enlace a AI_AGENT_BASE_URL no esta configurada" class="heading-anchor" href="#ai_agent_base_url-no-esta-configurada">#</a></h3>
+<p>Falta variable de entorno o el contenedor no tomo cambios. Revisar <code>.env-localhost</code> y limpiar cache de config si aplica.</p>
+<pre class="bash"><code>docker compose exec comunidad php artisan optimize:clear</code></pre>
+<h3 id="ai-agent-api-error-http-504"><code>AI agent API error: HTTP 504</code><a aria-label="Enlace a AI agent API error: HTTP 504" class="heading-anchor" href="#ai-agent-api-error-http-504">#</a></h3>
+<p>La API IA no respondio dentro del timeout. Ajustar <code>AI_AGENT_TIMEOUT_SECONDS</code> solo si corresponde; tambien revisar disponibilidad del upstream.</p>
+<h3 id="rocketchat-api-error-http-401"><code>Rocket.Chat API error: HTTP 401</code><a aria-label="Enlace a Rocket.Chat API error: HTTP 401" class="heading-anchor" href="#rocketchat-api-error-http-401">#</a></h3>
+<p>Token Rocket.Chat invalido o <code>X-User-Id</code> no corresponde al token.</p>
+<h3 id="rocketchat-api-error-http-404-leyendo-mensajes"><code>Rocket.Chat API error: HTTP 404</code> leyendo mensajes<a aria-label="Enlace a Rocket.Chat API error: HTTP 404 leyendo mensajes" class="heading-anchor" href="#rocketchat-api-error-http-404-leyendo-mensajes">#</a></h3>
+<p>Algunas instancias no soportan <code>livechat/messages/{rid}</code>. La implementacion actual usa <code>livechat/messages.history/{rid}</code> con <code>rocket_visitor_token</code>. Verificar que <code>chat_conversations.rocket_visitor_token</code> este cargado.</p>
+<h3 id="no-responde-ia-aunque-hay-sala">No responde IA aunque hay sala<a aria-label="Enlace a No responde IA aunque hay sala" class="heading-anchor" href="#no-responde-ia-aunque-hay-sala">#</a></h3>
+<p>Revisar:</p>
+<ul>
+<li>polling activo;</li>
+<li><code>ROCKETCHAT_POLLING_ENABLED=true</code> o usar <code>--force</code>;</li>
+<li>conversacion <code>status=open</code>;</li>
+<li>conversacion <code>handler_type=ai</code>;</li>
+<li><code>rocket_visitor_token</code> no vacio;</li>
+<li>logs de <code>ChatPollingService</code>;</li>
+<li>que el mensaje no sea duplicado por <code>rocket_message_id</code>.</li>
+</ul>
+<h3 id="respuesta-publicada-con-usuario-equivocado">Respuesta publicada con usuario equivocado<a aria-label="Enlace a Respuesta publicada con usuario equivocado" class="heading-anchor" href="#respuesta-publicada-con-usuario-equivocado">#</a></h3>
+<p>Revisar:</p>
+<ul>
+<li><code>ROCKETCHAT_AUTH_TOKEN</code>;</li>
+<li><code>ROCKETCHAT_USER_ID</code>;</li>
+<li>si se usa <code>ROCKETCHAT_AI_AGENT_DISPLAY_NAME</code>, permiso <code>message-impersonate</code>.</li>
+</ul>
+<h2 id="cache-y-assets">Cache y assets<a aria-label="Enlace a Cache y assets" class="heading-anchor" href="#cache-y-assets">#</a></h2>
+<p>El Blade carga CSS/JS con <code>filemtime</code>, por lo que normalmente un refresh fuerte alcanza.</p>
+<p>Si el navegador mantiene assets viejos:</p>
+<ul>
+<li>usar <code>Ctrl+F5</code>;</li>
+<li>revisar que <code>public/js/chat.js</code> y <code>resources/js/chat.js</code> esten sincronizados;</li>
+<li>revisar que <code>public/css/chat-rating.css</code> sea el archivo servido.</li>
+</ul>
+<h2 id="checklist-para-una-prueba-end-to-end">Checklist para una prueba end to end<a aria-label="Enlace a Checklist para una prueba end to end" class="heading-anchor" href="#checklist-para-una-prueba-end-to-end">#</a></h2>
+<ol type="1">
+<li>Variables <code>.env-localhost</code> completas, sin exponer valores.</li>
+<li><code>php artisan optimize:clear</code> si se cambiaron variables.</li>
+<li>Usuario/agente Rocket.Chat disponible en departamento IA.</li>
+<li>Widget entra al departamento IA.</li>
+<li>Nueva fila <code>chat_conversations</code>.</li>
+<li>Polling activo.</li>
+<li>Mensaje visitante guardado como <code>user</code>.</li>
+<li>Llamada IA visible en logs.</li>
+<li>Respuesta publicada en Rocket.Chat.</li>
+<li>Mensaje IA guardado como <code>ai</code>.</li>
+<li>Boton humano cambia <code>handler_type</code> a <code>human</code>.</li>
+<li>Mensajes posteriores no invocan IA.</li>
+</ol>
+</div><p class="source-note">Fuente Markdown: <code>onboard/05-operacion-pruebas-y-diagnostico.md</code></p><nav class="pager" aria-label="Documentos anterior y siguiente">
+<a class="pager-link" href="../../docs/onboard/04-base-de-datos.html"><span>Anterior</span><strong>Base De Datos</strong></a>
+</nav>
+        </article>
+
+        <aside class="toc-panel" aria-label="Índice de secciones">
+          <div class="toc-sticky">
+            <h2>En esta página</h2>
+            <ol class="toc-list">
+<li class="toc-level-2"><a href="#logs">Logs</a></li>
+<li class="toc-level-2"><a href="#polling">Polling</a></li>
+<li class="toc-level-2"><a href="#prueba-directa-de-api-ia">Prueba directa de API IA</a></li>
+<li class="toc-level-2"><a href="#validar-autenticacion-rocketchat">Validar autenticacion Rocket.Chat</a></li>
+<li class="toc-level-2"><a href="#validar-captura-de-sala">Validar captura de sala</a></li>
+<li class="toc-level-2"><a href="#validar-respuesta-ia-desde-widget">Validar respuesta IA desde widget</a></li>
+<li class="toc-level-2"><a href="#handoff-humano">Handoff humano</a></li>
+<li class="toc-level-2"><a href="#errores-frecuentes">Errores frecuentes</a></li>
+<li class="toc-level-3"><a href="#ai_agent_base_url-no-esta-configurada">AI_AGENT_BASE_URL no esta configurada</a></li>
+<li class="toc-level-3"><a href="#ai-agent-api-error-http-504">AI agent API error: HTTP 504</a></li>
+<li class="toc-level-3"><a href="#rocketchat-api-error-http-401">Rocket.Chat API error: HTTP 401</a></li>
+<li class="toc-level-3"><a href="#rocketchat-api-error-http-404-leyendo-mensajes">Rocket.Chat API error: HTTP 404 leyendo mensajes</a></li>
+<li class="toc-level-3"><a href="#no-responde-ia-aunque-hay-sala">No responde IA aunque hay sala</a></li>
+<li class="toc-level-3"><a href="#respuesta-publicada-con-usuario-equivocado">Respuesta publicada con usuario equivocado</a></li>
+<li class="toc-level-2"><a href="#cache-y-assets">Cache y assets</a></li>
+<li class="toc-level-2"><a href="#checklist-para-una-prueba-end-to-end">Checklist para una prueba end to end</a></li>
+</ol>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
