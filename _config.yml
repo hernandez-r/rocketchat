@@ -1,2 +1,6 @@
 exclude:
   - original-md/
+  - tools/
+  - README_LOCAL.md
+  - start-local-server.bat
+  - start-local-server.sh

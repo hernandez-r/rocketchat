@@ -1,0 +1,6 @@
+# Colecciones HTTP locales: pueden contener credenciales de prueba.
+docs/*.http
+
+# Caché del generador.
+tools/__pycache__/
+*.pyc

@@ -1,0 +1,25 @@
+Componente,Tipos que usa hoy,Unidades hoy,Sugerencia
+Brand,"string, boolean, image",N/A,"Mantener; brandStatus boolean estricto"
+Device (identidad),"integer, string, boolean, array, image","size/weight sin norma","Separar medidas en value+unit (size_in, weight_g)"
+Device Variants (RAM/ROM),string,GB/MB embebido,"Pasar a ram_value/ram_unit y rom_value/rom_unit"
+CPU,"string + integer (cores)",frecuencia como texto,"Definir frequency_value decimal + frequency_unit (MHz/GHz)"
+GPU,string,frecuencia como texto,Igual que CPU
+Memory Type,string,N/A,Mantener catálogo textual
+Camera Type,string,N/A,Mantener catálogo textual
+Camera,"string + integer (fps)","MP/fps/resolución mixto","Unificar: resolution_mp decimal, fps int, video en estructura"
+Screen,"string + boolean",pulgadas/colores en texto,"size_in decimal, colors_count int, resolution_w/h int"
+Sensor,string,N/A,"Mantener catálogo + aliases normalizados"
+Operative System,string,N/A,Mantener catálogo textual
+OS Version,string,N/A,"Mantener textual (ej: 14.1.2)"
+Accessory,string,N/A,Mantener catálogo textual
+Player Type,string,N/A,Mantener catálogo textual
+Player Format,string,N/A,"Mantener textual con normalización de mayúsculas"
+Application Type,string,N/A,Mantener catálogo textual
+Application,string,N/A,Mantener catálogo textual
+Connectivity,string,N/A,Mantener catálogo textual
+Connector,string,N/A,"Mantener + aliases normalizados"
+Technology,string,N/A,Mantener catálogo textual
+Band,"string + integer (orden)",uplink/downlink en texto,"Modelar rangos numéricos + unidad MHz"
+SIM Type,string,N/A,Mantener catálogo textual
+VoLTE Type,string,N/A,Mantener catálogo textual
+Mobile Data,string,N/A,Mantener catálogo textual

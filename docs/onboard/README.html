@@ -3,87 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Onboarding Rocket.Chat + IA · Documentación Chatbot Rocket</title>
+  <meta name="description" content="Qué cubre el módulo, decisiones actuales y orden recomendado.">
+  <title>Bienvenida y mapa de lectura · Rocket.Chat + IA</title>
   <link rel="stylesheet" href="../../assets/site.css">
   <script>window.SITE_ROOT = "../../";</script>
   <script defer src="../../assets/search-index.js"></script>
   <script defer src="../../assets/app.js"></script>
 </head>
-<body class="doc-page">
+<body class="">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <a href="../../index.html" class="brand-mark" aria-label="Ir al inicio">🚀</a>
+        <a href="../../index.html" class="brand-mark" aria-label="Ir al inicio">RC</a>
         <div>
-          <a href="../../index.html" class="brand-title">Documentación Chatbot Rocket</a>
-          <p>Guía local de estudio</p>
+          <a href="../../index.html" class="brand-title">Rocket.Chat + IA</a>
+          <p>Guía técnica de incorporación</p>
         </div>
       </div>
       <div class="search-box">
-        <label for="docSearch">Buscar en la documentación</label>
-        <input id="docSearch" type="search" placeholder="Ej. polling, handoff, SQL" autocomplete="off">
+        <label for="docSearch">Buscar <kbd>/</kbd></label>
+        <input id="docSearch" type="search" placeholder="Webhook, handoff, SQL…" autocomplete="off">
         <div id="searchResults" class="search-results" aria-live="polite"></div>
       </div>
-      <nav class="doc-nav" aria-label="Documentos">
-        <section class="nav-section"><h3>Principal</h3><ul>
-<li><a class="nav-link" href="../../docs/rocketchat-ai-integration.html"><span>Integración Rocket.Chat + agente IA externo</span><small>rocketchat-ai-integration.md</small></a></li>
-<li><a class="nav-link" href="../../docs/ui.html"><span>Sistema de diseño (Specs admin)</span><small>ui.md</small></a></li>
-</ul></section>
-<section class="nav-section"><h3>Onboarding</h3><ul>
-<li><a class="nav-link active" href="../../docs/onboard/README.html"><span>Onboarding Rocket.Chat + IA</span><small>onboard/README.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/01-arquitectura-y-flujo.html"><span>Arquitectura Y Flujo</span><small>onboard/01-arquitectura-y-flujo.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/02-archivos-clave.html"><span>Archivos Clave</span><small>onboard/02-archivos-clave.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/03-configuracion-y-autenticacion.html"><span>Configuracion Y Autenticacion</span><small>onboard/03-configuracion-y-autenticacion.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/04-base-de-datos.html"><span>Base De Datos</span><small>onboard/04-base-de-datos.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/05-operacion-pruebas-y-diagnostico.html"><span>Operacion, Pruebas Y Diagnostico</span><small>onboard/05-operacion-pruebas-y-diagnostico.md</small></a></li>
-</ul></section>
+      <nav class="doc-nav" aria-label="Documentación">
+        <section class="nav-section"><h3>Inicio</h3><ul><li><a class="nav-link" href="../../docs/rocketchat-ai-integration.html"><span>Visión general de la integración</span></a></li></ul></section>
+<section class="nav-section"><h3>Onboarding</h3><ul><li><a class="nav-link active" aria-current="page" href="../../docs/onboard/README.html"><span class="nav-step">00</span><span>Bienvenida y mapa de lectura</span></a></li><li><a class="nav-link" href="../../docs/onboard/01-arquitectura-y-flujo.html"><span class="nav-step">01</span><span>Arquitectura y flujo</span></a></li><li><a class="nav-link" href="../../docs/onboard/02-archivos-clave.html"><span class="nav-step">02</span><span>Archivos clave</span></a></li><li><a class="nav-link" href="../../docs/onboard/03-configuracion-y-autenticacion.html"><span class="nav-step">03</span><span>Configuración y autenticación</span></a></li><li><a class="nav-link" href="../../docs/onboard/04-base-de-datos.html"><span class="nav-step">04</span><span>Base de datos</span></a></li><li><a class="nav-link" href="../../docs/onboard/05-operacion-pruebas-y-diagnostico.html"><span class="nav-step">05</span><span>Operación y diagnóstico</span></a></li></ul></section>
+<section class="nav-section"><h3>Referencias</h3><ul><li><a class="nav-link" href="../../docs/roles-y-permisos.html"><span>Roles y permisos</span></a></li><li><a class="nav-link" href="../../docs/specs-api-v1.html"><span>API v1</span></a></li><li><a class="nav-link" href="../../docs/specs-componentes-tipos.html"><span>Tipos de componentes</span></a></li><li><a class="nav-link" href="../../docs/ui.html"><span>Sistema de diseño</span></a></li></ul></section>
       </nav>
+      <p class="sidebar-note">Sin credenciales ni datos sensibles. Consulta los entornos autorizados para valores reales.</p>
     </aside>
-
     <div class="main-area">
       <header class="topbar">
-        <button class="icon-button menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰</button>
-        <div class="crumbs"><a href="../../index.html">Inicio</a><span>/</span><span>Onboarding Rocket.Chat + IA</span></div>
+        <button class="icon-button menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir navegación">☰</button>
+        <div class="crumbs"><a href="../../index.html">Documentación</a><span>/</span><span>Bienvenida y mapa de lectura</span></div>
         <div class="top-actions">
-          <button class="theme-toggle" type="button" aria-label="Cambiar tema">Tema</button>
+          <button class="theme-toggle" type="button" aria-label="Cambiar tema"><span aria-hidden="true">◐</span> Tema</button>
         </div>
       </header>
-
       <main id="contenido" class="content-layout">
         <article class="article-card">
           <header class="page-header">
-            <p class="eyebrow">Documentación local</p>
-            <h1>Onboarding Rocket.Chat + IA</h1>
-            <p class="page-subtitle">Onboarding Rocket.Chat + IA Esta carpeta resume la integracion actual entre la intranet, Rocket.Chat embebido y el agente IA externo. Esta pensada para que una persona nueva pueda…</p>
+            <p class="eyebrow">Onboarding</p>
+            <h1>Bienvenida y mapa de lectura</h1>
+            <p class="page-subtitle">Qué cubre el módulo, decisiones actuales y orden recomendado.</p>
           </header>
-          <div class="article-body"><h1 id="onboarding-rocketchat--ia">Onboarding Rocket.Chat + IA<a aria-label="Enlace a Onboarding Rocket.Chat + IA" class="heading-anchor" href="#onboarding-rocketchat--ia">#</a></h1>
-<p>Esta carpeta resume la integracion actual entre la intranet, Rocket.Chat embebido y el agente IA externo. Esta pensada para que una persona nueva pueda entender el flujo sin revisar primero todo el proyecto.</p>
+          <div class="article-body"><p>Esta carpeta resume la integracion actual entre la intranet, Rocket.Chat embebido y el agente IA externo. Esta pensada para que una persona nueva pueda entender el flujo sin revisar primero todo el proyecto.</p>
 <p>No contiene credenciales. Para valores reales revisar el archivo local de entorno correspondiente, por ejemplo <code>.env-localhost</code>, sin copiar valores a documentacion ni tickets.</p>
-<h2 id="orden-recomendado-de-lectura">Orden recomendado de lectura<a aria-label="Enlace a Orden recomendado de lectura" class="heading-anchor" href="#orden-recomendado-de-lectura">#</a></h2>
-<ol type="1">
-<li><code>01-arquitectura-y-flujo.md</code>
+<h2 id="orden-recomendado-de-lectura">Orden recomendado de lectura<a class="heading-anchor" href="#orden-recomendado-de-lectura" aria-label="Enlace a Orden recomendado de lectura">#</a></h2>
+<ol>
+<li><code>01-arquitectura-y-flujo.md</code></li>
+</ol>
 <ul>
-<li>Entender el flujo end to end: widget, sala Rocket.Chat, conversacion local, polling, IA y handoff.</li>
-</ul></li>
-<li><code>02-archivos-clave.md</code>
+<li>Entender el flujo end to end: widget, sala Rocket.Chat, conversacion local, webhook, IA y handoff.</li>
+</ul>
+<ol>
+<li><code>02-archivos-clave.md</code></li>
+</ol>
 <ul>
 <li>Ubicar que archivo hace cada cosa y en que orden conviene leer el codigo.</li>
-</ul></li>
-<li><code>03-configuracion-y-autenticacion.md</code>
+</ul>
+<ol>
+<li><code>03-configuracion-y-autenticacion.md</code></li>
+</ol>
 <ul>
 <li>Entender variables de entorno, autenticacion contra Rocket.Chat, autenticacion contra IA y departamentos.</li>
-</ul></li>
-<li><code>04-base-de-datos.md</code>
+</ul>
+<ol>
+<li><code>04-base-de-datos.md</code></li>
+</ol>
 <ul>
 <li>Entender tablas, campos, indices y que datos se guardan.</li>
-</ul></li>
-<li><code>05-operacion-pruebas-y-diagnostico.md</code>
-<ul>
-<li>Ejecutar polling, revisar logs, probar IA, diagnosticar tokens, rate limits y handoff.</li>
-</ul></li>
+</ul>
+<ol>
+<li><code>05-operacion-pruebas-y-diagnostico.md</code></li>
 </ol>
-<h2 id="resumen-corto">Resumen corto<a aria-label="Enlace a Resumen corto" class="heading-anchor" href="#resumen-corto">#</a></h2>
+<ul>
+<li>Probar webhook, revisar logs, probar IA, diagnosticar tokens, rate limits y handoff.</li>
+</ul>
+<h2 id="resumen-corto">Resumen corto<a class="heading-anchor" href="#resumen-corto" aria-label="Enlace a Resumen corto">#</a></h2>
 <p>La intranet autentica al usuario con CAS y renderiza el widget Rocket.Chat. Rocket.Chat es el canal visible de conversacion. Laravel crea una conversacion local asociando:</p>
 <ul>
 <li>usuario de intranet,</li>
@@ -91,25 +89,26 @@
 <li>visitante Rocket.Chat,</li>
 <li>usuario/thread de la API IA.</li>
 </ul>
-<p>La respuesta inicial la da el agente IA externo. Como en el ambiente local no siempre hay URL publica para webhooks, la implementacion actual procesa mensajes por polling saliente desde Laravel hacia Rocket.Chat.</p>
+<p>La respuesta inicial la da el agente IA externo. En ambientes con URL publica, como OpenShift, la implementacion procesa mensajes por webhook entrante desde Rocket.Chat hacia Laravel. El request HTTP solo valida y encola el trabajo; Horizon/worker consume la cola Redis e invoca la IA. El polling queda como fallback para local o contingencia.</p>
 <p>Cuando el usuario solicita humano, el sistema:</p>
-<ol type="1">
+<ol>
 <li>cambia <code>chat_conversations.handler_type</code> a <code>human</code>;</li>
 <li>publica un mensaje de derivacion;</li>
 <li>publica contexto de la conversacion previa con IA;</li>
 <li>intenta transferir la sala al departamento humano de Rocket.Chat;</li>
 <li>deja de invocar la IA para esa conversacion.</li>
 </ol>
-<h2 id="decisiones-actuales">Decisiones actuales<a aria-label="Enlace a Decisiones actuales" class="heading-anchor" href="#decisiones-actuales">#</a></h2>
+<h2 id="decisiones-actuales">Decisiones actuales<a class="heading-anchor" href="#decisiones-actuales" aria-label="Enlace a Decisiones actuales">#</a></h2>
 <ul>
-<li>No se usa webhook como mecanismo principal.</li>
+<li>El webhook es el mecanismo principal en ambientes con URL publica.</li>
+<li>El procesamiento del webhook debe correr por Redis/Horizon para evitar timeouts de Rocket.Chat.</li>
 <li>No se usa streaming de la API IA.</li>
 <li>No hay metricas avanzadas ni tablas de auditoria IA.</li>
 <li>No hay migraciones Laravel para este modulo. El esquema se maneja con SQL plano.</li>
 <li>La deteccion de derivacion es explicita: boton o comandos exactos.</li>
 <li>Las imagenes devueltas por IA se publican como Markdown en el texto para preservar el orden con el contenido.</li>
 </ul>
-<h2 id="limites-de-alcance">Limites de alcance<a aria-label="Enlace a Limites de alcance" class="heading-anchor" href="#limites-de-alcance">#</a></h2>
+<h2 id="limites-de-alcance">Limites de alcance<a class="heading-anchor" href="#limites-de-alcance" aria-label="Enlace a Limites de alcance">#</a></h2>
 <p>El trabajo del modulo chat no debe modificar:</p>
 <ul>
 <li>autenticacion general de la intranet,</li>
@@ -118,25 +117,16 @@
 <li>navegacion general,</li>
 <li>infraestructura o deploy,</li>
 <li>logica de negocio ajena a Rocket.Chat/chat.</li>
-</ul>
-</div><p class="source-note">Fuente Markdown: <code>onboard/README.md</code></p><nav class="pager" aria-label="Documentos anterior y siguiente">
-<a class="pager-link" href="../../docs/ui.html"><span>Anterior</span><strong>Sistema de diseño (Specs admin)</strong></a>
-<a class="pager-link next" href="../../docs/onboard/01-arquitectura-y-flujo.html"><span>Siguiente</span><strong>Arquitectura Y Flujo</strong></a>
-</nav>
+</ul></div><p class="source-note">Fuente: <a href="../../docs/rocketchat-onboarding/README.md"><code>docs/rocketchat-onboarding/README.md</code></a></p><nav class="pager" aria-label="Lectura anterior y siguiente"><span></span><a class="pager-link next" href="01-arquitectura-y-flujo.html"><span>Siguiente</span><strong>Arquitectura y flujo</strong></a></nav>
         </article>
-
         <aside class="toc-panel" aria-label="Índice de secciones">
           <div class="toc-sticky">
             <h2>En esta página</h2>
-            <ol class="toc-list">
-<li class="toc-level-2"><a href="#orden-recomendado-de-lectura">Orden recomendado de lectura</a></li>
-<li class="toc-level-2"><a href="#resumen-corto">Resumen corto</a></li>
-<li class="toc-level-2"><a href="#decisiones-actuales">Decisiones actuales</a></li>
-<li class="toc-level-2"><a href="#limites-de-alcance">Limites de alcance</a></li>
-</ol>
+            <ol class="toc-list"><li class="toc-level-2"><a href="#orden-recomendado-de-lectura">Orden recomendado de lectura</a></li><li class="toc-level-2"><a href="#resumen-corto">Resumen corto</a></li><li class="toc-level-2"><a href="#decisiones-actuales">Decisiones actuales</a></li><li class="toc-level-2"><a href="#limites-de-alcance">Limites de alcance</a></li></ol>
           </div>
         </aside>
       </main>
+      <footer class="site-footer">Documentación interna del módulo Rocket.Chat + IA</footer>
     </div>
   </div>
 </body>

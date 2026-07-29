@@ -3,117 +3,147 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Archivos Clave · Documentación Chatbot Rocket</title>
+  <meta name="description" content="Mapa del código y orden sugerido para recorrerlo.">
+  <title>Archivos clave · Rocket.Chat + IA</title>
   <link rel="stylesheet" href="../../assets/site.css">
   <script>window.SITE_ROOT = "../../";</script>
   <script defer src="../../assets/search-index.js"></script>
   <script defer src="../../assets/app.js"></script>
 </head>
-<body class="doc-page">
+<body class="">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <a href="../../index.html" class="brand-mark" aria-label="Ir al inicio">🚀</a>
+        <a href="../../index.html" class="brand-mark" aria-label="Ir al inicio">RC</a>
         <div>
-          <a href="../../index.html" class="brand-title">Documentación Chatbot Rocket</a>
-          <p>Guía local de estudio</p>
+          <a href="../../index.html" class="brand-title">Rocket.Chat + IA</a>
+          <p>Guía técnica de incorporación</p>
         </div>
       </div>
       <div class="search-box">
-        <label for="docSearch">Buscar en la documentación</label>
-        <input id="docSearch" type="search" placeholder="Ej. polling, handoff, SQL" autocomplete="off">
+        <label for="docSearch">Buscar <kbd>/</kbd></label>
+        <input id="docSearch" type="search" placeholder="Webhook, handoff, SQL…" autocomplete="off">
         <div id="searchResults" class="search-results" aria-live="polite"></div>
       </div>
-      <nav class="doc-nav" aria-label="Documentos">
-        <section class="nav-section"><h3>Principal</h3><ul>
-<li><a class="nav-link" href="../../docs/rocketchat-ai-integration.html"><span>Integración Rocket.Chat + agente IA externo</span><small>rocketchat-ai-integration.md</small></a></li>
-<li><a class="nav-link" href="../../docs/ui.html"><span>Sistema de diseño (Specs admin)</span><small>ui.md</small></a></li>
-</ul></section>
-<section class="nav-section"><h3>Onboarding</h3><ul>
-<li><a class="nav-link" href="../../docs/onboard/README.html"><span>Onboarding Rocket.Chat + IA</span><small>onboard/README.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/01-arquitectura-y-flujo.html"><span>Arquitectura Y Flujo</span><small>onboard/01-arquitectura-y-flujo.md</small></a></li>
-<li><a class="nav-link active" href="../../docs/onboard/02-archivos-clave.html"><span>Archivos Clave</span><small>onboard/02-archivos-clave.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/03-configuracion-y-autenticacion.html"><span>Configuracion Y Autenticacion</span><small>onboard/03-configuracion-y-autenticacion.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/04-base-de-datos.html"><span>Base De Datos</span><small>onboard/04-base-de-datos.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/05-operacion-pruebas-y-diagnostico.html"><span>Operacion, Pruebas Y Diagnostico</span><small>onboard/05-operacion-pruebas-y-diagnostico.md</small></a></li>
-</ul></section>
+      <nav class="doc-nav" aria-label="Documentación">
+        <section class="nav-section"><h3>Inicio</h3><ul><li><a class="nav-link" href="../../docs/rocketchat-ai-integration.html"><span>Visión general de la integración</span></a></li></ul></section>
+<section class="nav-section"><h3>Onboarding</h3><ul><li><a class="nav-link" href="../../docs/onboard/README.html"><span class="nav-step">00</span><span>Bienvenida y mapa de lectura</span></a></li><li><a class="nav-link" href="../../docs/onboard/01-arquitectura-y-flujo.html"><span class="nav-step">01</span><span>Arquitectura y flujo</span></a></li><li><a class="nav-link active" aria-current="page" href="../../docs/onboard/02-archivos-clave.html"><span class="nav-step">02</span><span>Archivos clave</span></a></li><li><a class="nav-link" href="../../docs/onboard/03-configuracion-y-autenticacion.html"><span class="nav-step">03</span><span>Configuración y autenticación</span></a></li><li><a class="nav-link" href="../../docs/onboard/04-base-de-datos.html"><span class="nav-step">04</span><span>Base de datos</span></a></li><li><a class="nav-link" href="../../docs/onboard/05-operacion-pruebas-y-diagnostico.html"><span class="nav-step">05</span><span>Operación y diagnóstico</span></a></li></ul></section>
+<section class="nav-section"><h3>Referencias</h3><ul><li><a class="nav-link" href="../../docs/roles-y-permisos.html"><span>Roles y permisos</span></a></li><li><a class="nav-link" href="../../docs/specs-api-v1.html"><span>API v1</span></a></li><li><a class="nav-link" href="../../docs/specs-componentes-tipos.html"><span>Tipos de componentes</span></a></li><li><a class="nav-link" href="../../docs/ui.html"><span>Sistema de diseño</span></a></li></ul></section>
       </nav>
+      <p class="sidebar-note">Sin credenciales ni datos sensibles. Consulta los entornos autorizados para valores reales.</p>
     </aside>
-
     <div class="main-area">
       <header class="topbar">
-        <button class="icon-button menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰</button>
-        <div class="crumbs"><a href="../../index.html">Inicio</a><span>/</span><span>Archivos Clave</span></div>
+        <button class="icon-button menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir navegación">☰</button>
+        <div class="crumbs"><a href="../../index.html">Documentación</a><span>/</span><span>Archivos clave</span></div>
         <div class="top-actions">
-          <button class="theme-toggle" type="button" aria-label="Cambiar tema">Tema</button>
+          <button class="theme-toggle" type="button" aria-label="Cambiar tema"><span aria-hidden="true">◐</span> Tema</button>
         </div>
       </header>
-
       <main id="contenido" class="content-layout">
         <article class="article-card">
           <header class="page-header">
-            <p class="eyebrow">Documentación local</p>
-            <h1>Archivos Clave</h1>
-            <p class="page-subtitle">Archivos Clave Lectura recomendada del codigo comunidad/config/rocketchat.php Mapa central de variables de entorno y valores por defecto. comunidad/resources/views/components/rocketchat-widget.blade.php Punto donde se inserta el widget, se expone window.rocketChatConfig …</p>
+            <p class="eyebrow">Onboarding</p>
+            <h1>Archivos clave</h1>
+            <p class="page-subtitle">Mapa del código y orden sugerido para recorrerlo.</p>
           </header>
-          <div class="article-body"><h1 id="archivos-clave">Archivos Clave<a aria-label="Enlace a Archivos Clave" class="heading-anchor" href="#archivos-clave">#</a></h1>
-<h2 id="lectura-recomendada-del-codigo">Lectura recomendada del codigo<a aria-label="Enlace a Lectura recomendada del codigo" class="heading-anchor" href="#lectura-recomendada-del-codigo">#</a></h2>
-<ol type="1">
-<li><code>comunidad/config/rocketchat.php</code>
+          <div class="article-body"><h2 id="lectura-recomendada-del-codigo">Lectura recomendada del codigo<a class="heading-anchor" href="#lectura-recomendada-del-codigo" aria-label="Enlace a Lectura recomendada del codigo">#</a></h2>
+<ol>
+<li><code>comunidad/config/rocketchat.php</code></li>
+</ol>
 <ul>
 <li>Mapa central de variables de entorno y valores por defecto.</li>
-</ul></li>
-<li><code>comunidad/resources/views/components/rocketchat-widget.blade.php</code>
+</ul>
+<ol>
+<li><code>comunidad/resources/views/components/rocketchat-widget.blade.php</code></li>
+</ol>
 <ul>
 <li>Punto donde se inserta el widget, se expone <code>window.rocketChatConfig</code>, se carga CSS/JS y se renderiza boton de handoff.</li>
-</ul></li>
-<li><code>comunidad/resources/js/chat.js</code>
+</ul>
+<ol>
+<li><code>comunidad/resources/js/chat.js</code></li>
+</ol>
 <ul>
 <li>Logica browser: guest token, carga del widget, captura de sala, sync, boton humano y encuesta.</li>
-</ul></li>
-<li><code>comunidad/app/Http/Controllers/ChatController.php</code>
+</ul>
+<ol>
+<li><code>comunidad/app/Http/Controllers/ChatController.php</code></li>
+</ol>
 <ul>
 <li>Endpoints propios del chat: capture-room, sync, handoff, rating y proxy.</li>
-</ul></li>
-<li><code>comunidad/app/Services/Chat/ChatConversationService.php</code>
+</ul>
+<ol>
+<li><code>comunidad/app/Http/Controllers/RocketChatWebhookController.php</code></li>
+</ol>
+<ul>
+<li>Endpoint publico <code>POST /api/rocketchat/webhook</code> con token compartido; responde rapido y encola el procesamiento.</li>
+</ul>
+<ol>
+<li><code>comunidad/app/Services/Chat/ChatConversationService.php</code></li>
+</ol>
 <ul>
 <li>Conversaciones locales, thread IA, guardado de mensajes, cierre y handoff centralizado.</li>
-</ul></li>
-<li><code>comunidad/app/Services/Chat/ChatPollingService.php</code>
+</ul>
+<ol>
+<li><code>comunidad/app/Services/Chat/RocketChatWebhookService.php</code></li>
+</ol>
 <ul>
-<li>Polling saliente hacia Rocket.Chat y filtrado de mensajes del visitante.</li>
-</ul></li>
-<li><code>comunidad/app/Services/Chat/ChatMessageHandler.php</code>
+<li>Webhook entrante desde Rocket.Chat y filtrado de mensajes del visitante.</li>
+</ul>
+<ol>
+<li><code>comunidad/app/Jobs/ProcessRocketChatWebhookJob.php</code></li>
+</ol>
+<ul>
+<li>Job de cola que procesa el payload del webhook fuera del request HTTP.</li>
+</ul>
+<ol>
+<li><code>comunidad/app/Services/Chat/ChatPollingService.php</code></li>
+</ol>
+<ul>
+<li>Polling saliente hacia Rocket.Chat como fallback.</li>
+</ul>
+<ol>
+<li><code>comunidad/app/Services/Chat/ChatMessageHandler.php</code></li>
+</ol>
 <ul>
 <li>Flujo principal de mensaje: deduplicacion, comandos, IA, publicacion, imagenes y fallback.</li>
-</ul></li>
-<li><code>comunidad/app/Services/Chat/AiAgentClient.php</code>
+</ul>
+<ol>
+<li><code>comunidad/app/Services/Chat/AiAgentClient.php</code></li>
+</ol>
 <ul>
 <li>Cliente HTTP de la API IA.</li>
-</ul></li>
-<li><code>comunidad/app/Services/RocketChatService.php</code>
+</ul>
+<ol>
+<li><code>comunidad/app/Services/RocketChatService.php</code></li>
+</ol>
 <ul>
 <li>Cliente HTTP de Rocket.Chat.</li>
-</ul></li>
-<li><code>comunidad/app/Models/Chat/ChatConversation.php</code> y <code>comunidad/app/Models/Chat/ChatMessage.php</code>
+</ul>
+<ol>
+<li><code>comunidad/app/Models/Chat/ChatConversation.php</code> y <code>comunidad/app/Models/Chat/ChatMessage.php</code></li>
+</ol>
 <ul>
 <li>Modelos Eloquent del modulo.</li>
-</ul></li>
-<li><code>comunidad/routes/console.php</code>
+</ul>
+<ol>
+<li><code>comunidad/routes/console.php</code></li>
+</ol>
 <ul>
 <li>Comandos <code>chat:poll-rocketchat</code> y <code>chat:ai-invoke-raw</code>.</li>
-</ul></li>
-<li><code>sql_rocketchat.sql</code> y <code>sql_rocketchat_add_visitor_token.sql</code>
+</ul>
+<ol>
+<li><code>sql_rocketchat.sql</code> y <code>sql_rocketchat_add_visitor_token.sql</code></li>
+</ol>
 <ul>
 <li>Esquema SQL plano del modulo.</li>
-</ul></li>
-</ol>
-<h2 id="frontend-del-widget">Frontend del widget<a aria-label="Enlace a Frontend del widget" class="heading-anchor" href="#frontend-del-widget">#</a></h2>
-<h3 id="rocketchat-widgetbladephp"><code>rocketchat-widget.blade.php</code><a aria-label="Enlace a rocketchat-widget.blade.php" class="heading-anchor" href="#rocketchat-widgetbladephp">#</a></h3>
+</ul>
+<h2 id="frontend-del-widget">Frontend del widget<a class="heading-anchor" href="#frontend-del-widget" aria-label="Enlace a Frontend del widget">#</a></h2>
+<h3 id="rocketchat-widget-blade-php"><code>rocketchat-widget.blade.php</code><a class="heading-anchor" href="#rocketchat-widget-blade-php" aria-label="Enlace a rocketchat-widget.blade.php">#</a></h3>
 <p>Responsabilidades:</p>
 <ul>
-<li>Solo renderiza si <code>config('rocketchat.widget_enabled')</code> esta activo.</li>
+<li>Solo renderiza si <code>config(&#x27;rocketchat.widget_enabled&#x27;)</code> esta activo.</li>
 <li>Toma datos del usuario autenticado desde Laravel.</li>
 <li>Define <code>window.rocketChatConfig</code>.</li>
 <li>Incluye <code>public/css/chat-rating.css</code> con cache busting por <code>filemtime</code>.</li>
@@ -122,12 +152,13 @@
 <li>Incluye <code>public/js/chat.js</code> con cache busting por <code>filemtime</code>.</li>
 </ul>
 <p>No debe implementar reglas de negocio de IA. Solo prepara datos y UI.</p>
-<h3 id="resourcesjschatjs-y-publicjschatjs"><code>resources/js/chat.js</code> y <code>public/js/chat.js</code><a aria-label="Enlace a resources/js/chat.js y public/js/chat.js" class="heading-anchor" href="#resourcesjschatjs-y-publicjschatjs">#</a></h3>
+<h3 id="resources-js-chat-js-y-public-js-chat-js"><code>resources/js/chat.js</code> y <code>public/js/chat.js</code><a class="heading-anchor" href="#resources-js-chat-js-y-public-js-chat-js" aria-label="Enlace a resources/js/chat.js y public/js/chat.js">#</a></h3>
 <p>Hay dos copias. En este proyecto el archivo publico es el servido por el navegador. Mantener ambas sincronizadas cuando se cambie el JS.</p>
 <p>Responsabilidades:</p>
 <ul>
 <li>Crear/reutilizar <code>rocket_guest_token</code> en <code>localStorage</code>.</li>
 <li>Configurar visitante Rocket.Chat.</li>
+<li>Configurar custom fields <code>intranetUserId</code>, <code>aiUserId</code> y <code>username</code> cuando el SDK lo soporta.</li>
 <li>Configurar departamento inicial.</li>
 <li>Cargar SDK Livechat.</li>
 <li>Capturar <code>roomId</code> mediante eventos o backend.</li>
@@ -140,39 +171,45 @@
 <li><code>rocket_guest_token</code>.</li>
 <li><code>rocket_last_room_id</code>.</li>
 </ul>
-<h2 id="backend-http">Backend HTTP<a aria-label="Enlace a Backend HTTP" class="heading-anchor" href="#backend-http">#</a></h2>
-<h3 id="chatcontroller"><code>ChatController</code><a aria-label="Enlace a ChatController" class="heading-anchor" href="#chatcontroller">#</a></h3>
+<h2 id="backend-http">Backend HTTP<a class="heading-anchor" href="#backend-http" aria-label="Enlace a Backend HTTP">#</a></h2>
+<h3 id="rocketchatwebhookcontroller"><code>RocketChatWebhookController</code><a class="heading-anchor" href="#rocketchatwebhookcontroller" aria-label="Enlace a RocketChatWebhookController">#</a></h3>
+<p>Endpoint publico bajo <code>routes/api.php</code>:</p>
+<ul>
+<li><code>POST /api/rocketchat/webhook</code></li>
+<li>Valida <code>ROCKETCHAT_WEBHOOK_TOKEN</code>.</li>
+<li>Acepta el token por header, query string o body.</li>
+<li>Crea <code>ProcessRocketChatWebhookJob</code>, lo manda a <code>ROCKETCHAT_WEBHOOK_QUEUE_CONNECTION</code>/<code>ROCKETCHAT_WEBHOOK_QUEUE</code> y responde rapido a Rocket.Chat.</li>
+</ul>
+<h3 id="chatcontroller"><code>ChatController</code><a class="heading-anchor" href="#chatcontroller" aria-label="Enlace a ChatController">#</a></h3>
 <p>Endpoints dentro del grupo autenticado por CAS:</p>
 <ul>
-<li><p><code>POST /chat/capture-room</code></p>
-<ul>
+<li><code>POST /chat/capture-room</code></li>
 <li>Entrada: <code>token</code>.</li>
 <li>Busca sala Rocket.Chat asociada al token visitante.</li>
 <li>Crea/actualiza <code>chat_conversations</code>.</li>
-</ul></li>
-<li><p><code>POST /chat/sync</code></p>
+</ul>
 <ul>
+<li><code>POST /chat/sync</code></li>
 <li>Entrada: <code>token</code>, <code>rid</code>, <code>event</code>, <code>payload</code>, <code>visitor</code>.</li>
 <li>Mantiene conversacion local y cierra si el evento es <code>ended</code>.</li>
-</ul></li>
-<li><p><code>POST /chat/handoff</code></p>
+</ul>
 <ul>
+<li><code>POST /chat/handoff</code></li>
 <li>Entrada: <code>conversation_id</code> o <code>rid</code> o <code>token</code>.</li>
 <li>Resuelve conversacion y llama <code>requestHumanHandoff</code>.</li>
-</ul></li>
-<li><p><code>POST /chat/rating</code></p>
+</ul>
 <ul>
+<li><code>POST /chat/rating</code></li>
 <li>Entrada: token, rid y puntajes.</li>
 <li>Envia encuesta a Rocket.Chat con <code>livechat/room.survey</code>.</li>
 <li>Cierra conversacion local.</li>
-</ul></li>
-<li><p><code>POST /chat/proxy</code></p>
-<ul>
-<li>Proxy limitado para Rocket.Chat. Usarlo con cuidado en diagnostico.</li>
-</ul></li>
 </ul>
-<h2 id="servicios-de-dominio">Servicios de dominio<a aria-label="Enlace a Servicios de dominio" class="heading-anchor" href="#servicios-de-dominio">#</a></h2>
-<h3 id="chatconversationservice"><code>ChatConversationService</code><a aria-label="Enlace a ChatConversationService" class="heading-anchor" href="#chatconversationservice">#</a></h3>
+<ul>
+<li><code>POST /chat/proxy</code></li>
+<li>Proxy limitado para Rocket.Chat. Usarlo con cuidado en diagnostico.</li>
+</ul>
+<h2 id="servicios-de-dominio">Servicios de dominio<a class="heading-anchor" href="#servicios-de-dominio" aria-label="Enlace a Servicios de dominio">#</a></h2>
+<h3 id="chatconversationservice"><code>ChatConversationService</code><a class="heading-anchor" href="#chatconversationservice" aria-label="Enlace a ChatConversationService">#</a></h3>
 <p>Responsabilidades:</p>
 <ul>
 <li><code>findOrCreateConversation</code>.</li>
@@ -184,9 +221,10 @@
 <li>Centralizar handoff humano.</li>
 </ul>
 <p>Regla importante: toda derivacion debe pasar por <code>requestHumanHandoff()</code>.</p>
-<h3 id="chatpollingservice"><code>ChatPollingService</code><a aria-label="Enlace a ChatPollingService" class="heading-anchor" href="#chatpollingservice">#</a></h3>
+<h3 id="chatpollingservice"><code>ChatPollingService</code><a class="heading-anchor" href="#chatpollingservice" aria-label="Enlace a ChatPollingService">#</a></h3>
 <p>Responsabilidades:</p>
 <ul>
+<li>Actuar como fallback; no es el mecanismo principal en OpenShift.</li>
 <li>Leer conversaciones <code>open</code> en modo <code>ai</code>.</li>
 <li>Leer historial Rocket.Chat con token visitante.</li>
 <li>Filtrar mensajes del visitante.</li>
@@ -194,7 +232,17 @@
 <li>Respetar rate limit si Rocket.Chat devuelve <code>429</code>.</li>
 <li>Delegar procesamiento en <code>ChatMessageHandler</code>.</li>
 </ul>
-<h3 id="chatmessagehandler"><code>ChatMessageHandler</code><a aria-label="Enlace a ChatMessageHandler" class="heading-anchor" href="#chatmessagehandler">#</a></h3>
+<h3 id="rocketchatwebhookservice"><code>RocketChatWebhookService</code><a class="heading-anchor" href="#rocketchatwebhookservice" aria-label="Enlace a RocketChatWebhookService">#</a></h3>
+<p>Responsabilidades:</p>
+<ul>
+<li>Extraer <code>rid</code>, texto, id de mensaje, visitante y evento desde payloads de Rocket.Chat.</li>
+<li>Cerrar conversaciones locales si llega un evento de cierre.</li>
+<li>Procesar solo conversaciones <code>open</code> en modo <code>ai</code>.</li>
+<li>Ignorar mensajes del bot configurado.</li>
+<li>Evitar duplicados por <code>rocket_message_id</code>.</li>
+<li>Delegar procesamiento en <code>ChatMessageHandler</code>.</li>
+</ul>
+<h3 id="chatmessagehandler"><code>ChatMessageHandler</code><a class="heading-anchor" href="#chatmessagehandler" aria-label="Enlace a ChatMessageHandler">#</a></h3>
 <p>Responsabilidades:</p>
 <ul>
 <li>Guardar mensaje del usuario.</li>
@@ -208,7 +256,7 @@
 <li>Guardar mensaje IA.</li>
 <li>Publicar mensaje de contingencia si falla la API IA.</li>
 </ul>
-<h3 id="aiagentclient"><code>AiAgentClient</code><a aria-label="Enlace a AiAgentClient" class="heading-anchor" href="#aiagentclient">#</a></h3>
+<h3 id="aiagentclient"><code>AiAgentClient</code><a class="heading-anchor" href="#aiagentclient" aria-label="Enlace a AiAgentClient">#</a></h3>
 <p>Responsabilidades:</p>
 <ul>
 <li><code>GET /health</code>.</li>
@@ -217,7 +265,7 @@
 <li><code>POST /chat/invoke/</code>.</li>
 </ul>
 <p>Autenticacion: header <code>x-api-key</code> cuando <code>AI_AGENT_API_KEY</code> esta configurado.</p>
-<h3 id="rocketchatservice"><code>RocketChatService</code><a aria-label="Enlace a RocketChatService" class="heading-anchor" href="#rocketchatservice">#</a></h3>
+<h3 id="rocketchatservice"><code>RocketChatService</code><a class="heading-anchor" href="#rocketchatservice" aria-label="Enlace a RocketChatService">#</a></h3>
 <p>Responsabilidades:</p>
 <ul>
 <li>Centralizar llamadas a <code>/api/v1</code>.</li>
@@ -227,46 +275,26 @@
 <li>Transferir con <code>livechat/room.forward</code>.</li>
 <li>Resolver nombre exacto de departamento a <code>_id</code> cuando aplica.</li>
 </ul>
-<h2 id="comandos">Comandos<a aria-label="Enlace a Comandos" class="heading-anchor" href="#comandos">#</a></h2>
-<h3 id="chatpoll-rocketchat"><code>chat:poll-rocketchat</code><a aria-label="Enlace a chat:poll-rocketchat" class="heading-anchor" href="#chatpoll-rocketchat">#</a></h3>
-<p>Procesa mensajes desde Rocket.Chat.</p>
-<pre class="bash"><code>php artisan chat:poll-rocketchat --loop</code></pre>
+<h2 id="comandos">Comandos<a class="heading-anchor" href="#comandos" aria-label="Enlace a Comandos">#</a></h2>
+<h3 id="chat-poll-rocketchat"><code>chat:poll-rocketchat</code><a class="heading-anchor" href="#chat-poll-rocketchat" aria-label="Enlace a chat:poll-rocketchat">#</a></h3>
+<p>Procesa mensajes desde Rocket.Chat como fallback local o contingencia. No debe correr en paralelo al webhook salvo que se quiera una redundancia temporal controlada.</p>
+<pre><code class="language-bash">php artisan chat:poll-rocketchat --loop</code></pre>
 <p>Ejecucion puntual:</p>
-<pre class="bash"><code>php artisan chat:poll-rocketchat --cycles=1 --force</code></pre>
-<h3 id="chatai-invoke-raw"><code>chat:ai-invoke-raw</code><a aria-label="Enlace a chat:ai-invoke-raw" class="heading-anchor" href="#chatai-invoke-raw">#</a></h3>
+<pre><code class="language-bash">php artisan chat:poll-rocketchat --cycles=1 --force</code></pre>
+<h3 id="chat-ai-invoke-raw"><code>chat:ai-invoke-raw</code><a class="heading-anchor" href="#chat-ai-invoke-raw" aria-label="Enlace a chat:ai-invoke-raw">#</a></h3>
 <p>Invoca la API IA y muestra JSON crudo para diagnostico.</p>
-<pre class="bash"><code>php artisan chat:ai-invoke-raw --user=usuario-cas "mensaje de prueba"</code></pre>
+<pre><code class="language-bash">php artisan chat:ai-invoke-raw --user=usuario-cas &quot;mensaje de prueba&quot;</code></pre>
 <p>Con thread existente:</p>
-<pre class="bash"><code>php artisan chat:ai-invoke-raw --user=usuario-cas --thread=uuid-del-thread "mensaje de prueba"</code></pre>
-</div><p class="source-note">Fuente Markdown: <code>onboard/02-archivos-clave.md</code></p><nav class="pager" aria-label="Documentos anterior y siguiente">
-<a class="pager-link" href="../../docs/onboard/01-arquitectura-y-flujo.html"><span>Anterior</span><strong>Arquitectura Y Flujo</strong></a>
-<a class="pager-link next" href="../../docs/onboard/03-configuracion-y-autenticacion.html"><span>Siguiente</span><strong>Configuracion Y Autenticacion</strong></a>
-</nav>
+<pre><code class="language-bash">php artisan chat:ai-invoke-raw --user=usuario-cas --thread=uuid-del-thread &quot;mensaje de prueba&quot;</code></pre></div><p class="source-note">Fuente: <a href="../../docs/rocketchat-onboarding/02-archivos-clave.md"><code>docs/rocketchat-onboarding/02-archivos-clave.md</code></a></p><nav class="pager" aria-label="Lectura anterior y siguiente"><a class="pager-link" href="01-arquitectura-y-flujo.html"><span>Anterior</span><strong>Arquitectura y flujo</strong></a><a class="pager-link next" href="03-configuracion-y-autenticacion.html"><span>Siguiente</span><strong>Configuración y autenticación</strong></a></nav>
         </article>
-
         <aside class="toc-panel" aria-label="Índice de secciones">
           <div class="toc-sticky">
             <h2>En esta página</h2>
-            <ol class="toc-list">
-<li class="toc-level-2"><a href="#lectura-recomendada-del-codigo">Lectura recomendada del codigo</a></li>
-<li class="toc-level-2"><a href="#frontend-del-widget">Frontend del widget</a></li>
-<li class="toc-level-3"><a href="#rocketchat-widgetbladephp">rocketchat-widget.blade.php</a></li>
-<li class="toc-level-3"><a href="#resourcesjschatjs-y-publicjschatjs">resources/js/chat.js y public/js/chat.js</a></li>
-<li class="toc-level-2"><a href="#backend-http">Backend HTTP</a></li>
-<li class="toc-level-3"><a href="#chatcontroller">ChatController</a></li>
-<li class="toc-level-2"><a href="#servicios-de-dominio">Servicios de dominio</a></li>
-<li class="toc-level-3"><a href="#chatconversationservice">ChatConversationService</a></li>
-<li class="toc-level-3"><a href="#chatpollingservice">ChatPollingService</a></li>
-<li class="toc-level-3"><a href="#chatmessagehandler">ChatMessageHandler</a></li>
-<li class="toc-level-3"><a href="#aiagentclient">AiAgentClient</a></li>
-<li class="toc-level-3"><a href="#rocketchatservice">RocketChatService</a></li>
-<li class="toc-level-2"><a href="#comandos">Comandos</a></li>
-<li class="toc-level-3"><a href="#chatpoll-rocketchat">chat:poll-rocketchat</a></li>
-<li class="toc-level-3"><a href="#chatai-invoke-raw">chat:ai-invoke-raw</a></li>
-</ol>
+            <ol class="toc-list"><li class="toc-level-2"><a href="#lectura-recomendada-del-codigo">Lectura recomendada del codigo</a></li><li class="toc-level-2"><a href="#frontend-del-widget">Frontend del widget</a></li><li class="toc-level-3"><a href="#rocketchat-widget-blade-php">rocketchat-widget.blade.php</a></li><li class="toc-level-3"><a href="#resources-js-chat-js-y-public-js-chat-js">resources/js/chat.js y public/js/chat.js</a></li><li class="toc-level-2"><a href="#backend-http">Backend HTTP</a></li><li class="toc-level-3"><a href="#rocketchatwebhookcontroller">RocketChatWebhookController</a></li><li class="toc-level-3"><a href="#chatcontroller">ChatController</a></li><li class="toc-level-2"><a href="#servicios-de-dominio">Servicios de dominio</a></li><li class="toc-level-3"><a href="#chatconversationservice">ChatConversationService</a></li><li class="toc-level-3"><a href="#chatpollingservice">ChatPollingService</a></li><li class="toc-level-3"><a href="#rocketchatwebhookservice">RocketChatWebhookService</a></li><li class="toc-level-3"><a href="#chatmessagehandler">ChatMessageHandler</a></li><li class="toc-level-3"><a href="#aiagentclient">AiAgentClient</a></li><li class="toc-level-3"><a href="#rocketchatservice">RocketChatService</a></li><li class="toc-level-2"><a href="#comandos">Comandos</a></li><li class="toc-level-3"><a href="#chat-poll-rocketchat">chat:poll-rocketchat</a></li><li class="toc-level-3"><a href="#chat-ai-invoke-raw">chat:ai-invoke-raw</a></li></ol>
           </div>
         </aside>
       </main>
+      <footer class="site-footer">Documentación interna del módulo Rocket.Chat + IA</footer>
     </div>
   </div>
 </body>

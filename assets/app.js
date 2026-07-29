@@ -4,7 +4,11 @@
   const index = window.SEARCH_INDEX || [];
   const html = document.documentElement;
   const storedTheme = localStorage.getItem('doc-theme');
-  if (storedTheme) html.dataset.theme = storedTheme;
+  if (storedTheme) {
+    html.dataset.theme = storedTheme;
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    html.dataset.theme = 'dark';
+  }
 
   function normalize(value) {
     return (value || '')
@@ -88,10 +92,17 @@
   }
 
   document.querySelectorAll('.theme-toggle').forEach(function (button) {
+    function updateLabel() {
+      const dark = html.dataset.theme === 'dark';
+      button.setAttribute('aria-label', dark ? 'Usar tema claro' : 'Usar tema oscuro');
+      button.title = dark ? 'Usar tema claro' : 'Usar tema oscuro';
+    }
+    updateLabel();
     button.addEventListener('click', function () {
       const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
       html.dataset.theme = next;
       localStorage.setItem('doc-theme', next);
+      updateLabel();
     });
   });
 
@@ -106,6 +117,12 @@
       if (event.target.closest('.sidebar') || event.target.closest('.menu-toggle')) return;
       document.body.classList.remove('sidebar-open');
       menuButton.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !document.body.classList.contains('sidebar-open')) return;
+      document.body.classList.remove('sidebar-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.focus();
     });
   }
 

@@ -3,75 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Configuracion Y Autenticacion · Documentación Chatbot Rocket</title>
+  <meta name="description" content="Variables, credenciales, webhook, polling y departamentos.">
+  <title>Configuración y autenticación · Rocket.Chat + IA</title>
   <link rel="stylesheet" href="../../assets/site.css">
   <script>window.SITE_ROOT = "../../";</script>
   <script defer src="../../assets/search-index.js"></script>
   <script defer src="../../assets/app.js"></script>
 </head>
-<body class="doc-page">
+<body class="">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <a href="../../index.html" class="brand-mark" aria-label="Ir al inicio">🚀</a>
+        <a href="../../index.html" class="brand-mark" aria-label="Ir al inicio">RC</a>
         <div>
-          <a href="../../index.html" class="brand-title">Documentación Chatbot Rocket</a>
-          <p>Guía local de estudio</p>
+          <a href="../../index.html" class="brand-title">Rocket.Chat + IA</a>
+          <p>Guía técnica de incorporación</p>
         </div>
       </div>
       <div class="search-box">
-        <label for="docSearch">Buscar en la documentación</label>
-        <input id="docSearch" type="search" placeholder="Ej. polling, handoff, SQL" autocomplete="off">
+        <label for="docSearch">Buscar <kbd>/</kbd></label>
+        <input id="docSearch" type="search" placeholder="Webhook, handoff, SQL…" autocomplete="off">
         <div id="searchResults" class="search-results" aria-live="polite"></div>
       </div>
-      <nav class="doc-nav" aria-label="Documentos">
-        <section class="nav-section"><h3>Principal</h3><ul>
-<li><a class="nav-link" href="../../docs/rocketchat-ai-integration.html"><span>Integración Rocket.Chat + agente IA externo</span><small>rocketchat-ai-integration.md</small></a></li>
-<li><a class="nav-link" href="../../docs/ui.html"><span>Sistema de diseño (Specs admin)</span><small>ui.md</small></a></li>
-</ul></section>
-<section class="nav-section"><h3>Onboarding</h3><ul>
-<li><a class="nav-link" href="../../docs/onboard/README.html"><span>Onboarding Rocket.Chat + IA</span><small>onboard/README.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/01-arquitectura-y-flujo.html"><span>Arquitectura Y Flujo</span><small>onboard/01-arquitectura-y-flujo.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/02-archivos-clave.html"><span>Archivos Clave</span><small>onboard/02-archivos-clave.md</small></a></li>
-<li><a class="nav-link active" href="../../docs/onboard/03-configuracion-y-autenticacion.html"><span>Configuracion Y Autenticacion</span><small>onboard/03-configuracion-y-autenticacion.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/04-base-de-datos.html"><span>Base De Datos</span><small>onboard/04-base-de-datos.md</small></a></li>
-<li><a class="nav-link" href="../../docs/onboard/05-operacion-pruebas-y-diagnostico.html"><span>Operacion, Pruebas Y Diagnostico</span><small>onboard/05-operacion-pruebas-y-diagnostico.md</small></a></li>
-</ul></section>
+      <nav class="doc-nav" aria-label="Documentación">
+        <section class="nav-section"><h3>Inicio</h3><ul><li><a class="nav-link" href="../../docs/rocketchat-ai-integration.html"><span>Visión general de la integración</span></a></li></ul></section>
+<section class="nav-section"><h3>Onboarding</h3><ul><li><a class="nav-link" href="../../docs/onboard/README.html"><span class="nav-step">00</span><span>Bienvenida y mapa de lectura</span></a></li><li><a class="nav-link" href="../../docs/onboard/01-arquitectura-y-flujo.html"><span class="nav-step">01</span><span>Arquitectura y flujo</span></a></li><li><a class="nav-link" href="../../docs/onboard/02-archivos-clave.html"><span class="nav-step">02</span><span>Archivos clave</span></a></li><li><a class="nav-link active" aria-current="page" href="../../docs/onboard/03-configuracion-y-autenticacion.html"><span class="nav-step">03</span><span>Configuración y autenticación</span></a></li><li><a class="nav-link" href="../../docs/onboard/04-base-de-datos.html"><span class="nav-step">04</span><span>Base de datos</span></a></li><li><a class="nav-link" href="../../docs/onboard/05-operacion-pruebas-y-diagnostico.html"><span class="nav-step">05</span><span>Operación y diagnóstico</span></a></li></ul></section>
+<section class="nav-section"><h3>Referencias</h3><ul><li><a class="nav-link" href="../../docs/roles-y-permisos.html"><span>Roles y permisos</span></a></li><li><a class="nav-link" href="../../docs/specs-api-v1.html"><span>API v1</span></a></li><li><a class="nav-link" href="../../docs/specs-componentes-tipos.html"><span>Tipos de componentes</span></a></li><li><a class="nav-link" href="../../docs/ui.html"><span>Sistema de diseño</span></a></li></ul></section>
       </nav>
+      <p class="sidebar-note">Sin credenciales ni datos sensibles. Consulta los entornos autorizados para valores reales.</p>
     </aside>
-
     <div class="main-area">
       <header class="topbar">
-        <button class="icon-button menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰</button>
-        <div class="crumbs"><a href="../../index.html">Inicio</a><span>/</span><span>Configuracion Y Autenticacion</span></div>
+        <button class="icon-button menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir navegación">☰</button>
+        <div class="crumbs"><a href="../../index.html">Documentación</a><span>/</span><span>Configuración y autenticación</span></div>
         <div class="top-actions">
-          <button class="theme-toggle" type="button" aria-label="Cambiar tema">Tema</button>
+          <button class="theme-toggle" type="button" aria-label="Cambiar tema"><span aria-hidden="true">◐</span> Tema</button>
         </div>
       </header>
-
       <main id="contenido" class="content-layout">
         <article class="article-card">
           <header class="page-header">
-            <p class="eyebrow">Documentación local</p>
-            <h1>Configuracion Y Autenticacion</h1>
-            <p class="page-subtitle">Configuracion Y Autenticacion Regla de seguridad No documentar valores reales de: ROCKETCHAT_AUTH_TOKEN ROCKETCHAT_USER_ID AI_AGENT_API_KEY URLs internas si no son publicas tokens de visitante PAT de usuarios o bots…</p>
+            <p class="eyebrow">Onboarding</p>
+            <h1>Configuración y autenticación</h1>
+            <p class="page-subtitle">Variables, credenciales, webhook, polling y departamentos.</p>
           </header>
-          <div class="article-body"><h1 id="configuracion-y-autenticacion">Configuracion Y Autenticacion<a aria-label="Enlace a Configuracion Y Autenticacion" class="heading-anchor" href="#configuracion-y-autenticacion">#</a></h1>
-<h2 id="regla-de-seguridad">Regla de seguridad<a aria-label="Enlace a Regla de seguridad" class="heading-anchor" href="#regla-de-seguridad">#</a></h2>
+          <div class="article-body"><h2 id="regla-de-seguridad">Regla de seguridad<a class="heading-anchor" href="#regla-de-seguridad" aria-label="Enlace a Regla de seguridad">#</a></h2>
 <p>No documentar valores reales de:</p>
 <ul>
 <li><code>ROCKETCHAT_AUTH_TOKEN</code></li>
 <li><code>ROCKETCHAT_USER_ID</code></li>
 <li><code>AI_AGENT_API_KEY</code></li>
+<li><code>ROCKETCHAT_WEBHOOK_TOKEN</code></li>
 <li>URLs internas si no son publicas</li>
 <li>tokens de visitante</li>
 <li>PAT de usuarios o bots</li>
 </ul>
 <p>Usar esta guia para nombres de variables y significado. Los valores reales viven en <code>.env-localhost</code> u otro archivo de entorno local.</p>
-<h2 id="variables-de-entorno-actuales">Variables de entorno actuales<a aria-label="Enlace a Variables de entorno actuales" class="heading-anchor" href="#variables-de-entorno-actuales">#</a></h2>
+<h2 id="variables-de-entorno-actuales">Variables de entorno actuales<a class="heading-anchor" href="#variables-de-entorno-actuales" aria-label="Enlace a Variables de entorno actuales">#</a></h2>
 <p>Variables Rocket.Chat:</p>
-<pre class="env"><code>ROCKETCHAT_BASE_URL=
+<pre><code class="language-env">ROCKETCHAT_BASE_URL=
 ROCKETCHAT_AUTH_TOKEN=
 ROCKETCHAT_USER_ID=
 ROCKETCHAT_DEFAULT_DEPARTMENT_ID=
@@ -86,15 +77,18 @@ ROCKETCHAT_POLLING_ENABLED=
 ROCKETCHAT_POLLING_SLEEP_SECONDS=
 ROCKETCHAT_POLLING_BATCH_SIZE=
 ROCKETCHAT_POLLING_MESSAGE_COUNT=
+ROCKETCHAT_WEBHOOK_TOKEN=
+ROCKETCHAT_WEBHOOK_QUEUE_CONNECTION=
+ROCKETCHAT_WEBHOOK_QUEUE=
 ROCKETCHAT_AI_AGENT_DISPLAY_NAME=
 ROCKETCHAT_HANDOFF_CONTEXT_MESSAGE_LIMIT=</code></pre>
 <p>Variables API IA:</p>
-<pre class="env"><code>AI_AGENT_BASE_URL=
+<pre><code class="language-env">AI_AGENT_BASE_URL=
 AI_AGENT_API_KEY=
 AI_AGENT_TIMEOUT_SECONDS=
 AI_AGENT_VERIFY_SSL=
 AI_AGENT_UNAVAILABLE_MESSAGE=</code></pre>
-<h2 id="autenticacion-intranet">Autenticacion intranet<a aria-label="Enlace a Autenticacion intranet" class="heading-anchor" href="#autenticacion-intranet">#</a></h2>
+<h2 id="autenticacion-intranet">Autenticacion intranet<a class="heading-anchor" href="#autenticacion-intranet" aria-label="Enlace a Autenticacion intranet">#</a></h2>
 <p>El chat se renderiza dentro de rutas protegidas por <code>CASAuth</code>. El modulo chat no autentica al usuario desde cero. Usa el usuario Laravel ya autenticado.</p>
 <p>Campos usados desde <code>auth()-&gt;user()</code>:</p>
 <ul>
@@ -104,16 +98,16 @@ AI_AGENT_UNAVAILABLE_MESSAGE=</code></pre>
 <li><code>name</code>, <code>first_name</code>, <code>last_name</code>: perfil visible del visitante Rocket.Chat.</li>
 </ul>
 <p>El metodo que resuelve el usuario para IA esta en:</p>
-<pre class="php"><code>ChatController::authenticatedAiUserId()</code></pre>
+<pre><code class="language-php">ChatController::authenticatedAiUserId()</code></pre>
 <p>Orden actual:</p>
-<ol type="1">
+<ol>
 <li><code>username</code></li>
 <li><code>email</code></li>
 <li>id interno Laravel</li>
 </ol>
-<h2 id="autenticacion-api-ia">Autenticacion API IA<a aria-label="Enlace a Autenticacion API IA" class="heading-anchor" href="#autenticacion-api-ia">#</a></h2>
+<h2 id="autenticacion-api-ia">Autenticacion API IA<a class="heading-anchor" href="#autenticacion-api-ia" aria-label="Enlace a Autenticacion API IA">#</a></h2>
 <p>Archivo:</p>
-<pre class="text"><code>comunidad/app/Services/Chat/AiAgentClient.php</code></pre>
+<pre><code class="language-text">comunidad/app/Services/Chat/AiAgentClient.php</code></pre>
 <p>La API IA se consume con:</p>
 <ul>
 <li>base URL: <code>AI_AGENT_BASE_URL</code></li>
@@ -122,29 +116,29 @@ AI_AGENT_UNAVAILABLE_MESSAGE=</code></pre>
 <li>API key opcional: <code>AI_AGENT_API_KEY</code></li>
 </ul>
 <p>Si <code>AI_AGENT_API_KEY</code> esta configurada, se envia como:</p>
-<pre class="text"><code>x-api-key: &lt;valor&gt;</code></pre>
+<pre><code class="language-text">x-api-key: &lt;valor&gt;</code></pre>
 <p>Endpoints usados:</p>
-<pre class="text"><code>GET  /health
+<pre><code class="language-text">GET  /health
 POST /user/create/{input_user_id}
 POST /user/new_thread/{input_user_id}
 POST /chat/invoke/</code></pre>
 <p>Payload a <code>/chat/invoke/</code>:</p>
-<pre class="json"><code>{
-  "message": "texto del usuario",
-  "thread_id": "uuid-devuelto-por-api-ia",
-  "user_id": "username-cas-o-fallback"
+<pre><code class="language-json">{
+  &quot;message&quot;: &quot;texto del usuario&quot;,
+  &quot;thread_id&quot;: &quot;uuid-devuelto-por-api-ia&quot;,
+  &quot;user_id&quot;: &quot;username-cas-o-fallback&quot;
 }</code></pre>
 <p>La API debe devolver al menos:</p>
-<pre class="json"><code>{
-  "type": "ai",
-  "content": "respuesta"
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;ai&quot;,
+  &quot;content&quot;: &quot;respuesta&quot;
 }</code></pre>
 <p>Tambien puede devolver datos auxiliares como <code>sql_tool_response</code>.</p>
-<h2 id="autenticacion-rocketchat">Autenticacion Rocket.Chat<a aria-label="Enlace a Autenticacion Rocket.Chat" class="heading-anchor" href="#autenticacion-rocketchat">#</a></h2>
+<h2 id="autenticacion-rocket-chat">Autenticacion Rocket.Chat<a class="heading-anchor" href="#autenticacion-rocket-chat" aria-label="Enlace a Autenticacion Rocket.Chat">#</a></h2>
 <p>Archivo:</p>
-<pre class="text"><code>comunidad/app/Services/RocketChatService.php</code></pre>
+<pre><code class="language-text">comunidad/app/Services/RocketChatService.php</code></pre>
 <p>Todas las llamadas REST a Rocket.Chat usan:</p>
-<pre class="text"><code>X-Auth-Token: valor de ROCKETCHAT_AUTH_TOKEN
+<pre><code class="language-text">X-Auth-Token: valor de ROCKETCHAT_AUTH_TOKEN
 X-User-Id: valor de ROCKETCHAT_USER_ID</code></pre>
 <p>Ambos valores deben pertenecer al mismo usuario Rocket.Chat. Si el token pertenece a otro usuario, Rocket.Chat responde <code>401</code>.</p>
 <p>Permisos necesarios del usuario/token:</p>
@@ -155,28 +149,28 @@ X-User-Id: valor de ROCKETCHAT_USER_ID</code></pre>
 <li>permiso <code>message-impersonate</code> si se usa <code>ROCKETCHAT_AI_AGENT_DISPLAY_NAME</code> como alias.</li>
 </ul>
 <p>Para que las respuestas aparezcan como el bot real, <code>ROCKETCHAT_AUTH_TOKEN</code> y <code>ROCKETCHAT_USER_ID</code> deben pertenecer al usuario bot. Si se usa un usuario humano temporal, se puede configurar alias, pero depende del permiso <code>message-impersonate</code>.</p>
-<h2 id="departamentos-rocketchat">Departamentos Rocket.Chat<a aria-label="Enlace a Departamentos Rocket.Chat" class="heading-anchor" href="#departamentos-rocketchat">#</a></h2>
-<h3 id="departamento-inicial">Departamento inicial<a aria-label="Enlace a Departamento inicial" class="heading-anchor" href="#departamento-inicial">#</a></h3>
+<h2 id="departamentos-rocket-chat">Departamentos Rocket.Chat<a class="heading-anchor" href="#departamentos-rocket-chat" aria-label="Enlace a Departamentos Rocket.Chat">#</a></h2>
+<h3 id="departamento-inicial">Departamento inicial<a class="heading-anchor" href="#departamento-inicial" aria-label="Enlace a Departamento inicial">#</a></h3>
 <p>Variable:</p>
-<pre class="env"><code>ROCKETCHAT_DEFAULT_DEPARTMENT_ID=</code></pre>
+<pre><code class="language-env">ROCKETCHAT_DEFAULT_DEPARTMENT_ID=</code></pre>
 <p>Se pasa directamente al widget con:</p>
-<pre class="js"><code>this.setDepartment(window.rocketChatConfig.departmentId)</code></pre>
+<pre><code class="language-js">this.setDepartment(window.rocketChatConfig.departmentId)</code></pre>
 <p>Recomendacion: usar el <code>_id</code> interno del departamento Rocket.Chat. Si se usa nombre literal y la instancia no lo acepta, el widget puede no enrutar correctamente.</p>
 <p>Para este flujo, el departamento inicial deberia ser el departamento IA, por ejemplo <code>AtencionIA</code>.</p>
-<h3 id="departamento-humano">Departamento humano<a aria-label="Enlace a Departamento humano" class="heading-anchor" href="#departamento-humano">#</a></h3>
+<h3 id="departamento-humano">Departamento humano<a class="heading-anchor" href="#departamento-humano" aria-label="Enlace a Departamento humano">#</a></h3>
 <p>Variable:</p>
-<pre class="env"><code>ROCKETCHAT_HUMAN_DEPARTMENT_ID=</code></pre>
+<pre><code class="language-env">ROCKETCHAT_HUMAN_DEPARTMENT_ID=</code></pre>
 <p>Se usa en <code>RocketChatService::assignToHuman()</code>. El servicio intenta resolver un nombre exacto contra <code>GET /api/v1/livechat/department</code>; aun asi, se recomienda usar el <code>_id</code> interno.</p>
 <p>Para este flujo, deberia apuntar a <code>Mesa de ayuda</code> o su <code>_id</code>.</p>
-<h3 id="departamento-ia-y-agente-ia">Departamento IA y agente IA<a aria-label="Enlace a Departamento IA y agente IA" class="heading-anchor" href="#departamento-ia-y-agente-ia">#</a></h3>
+<h3 id="departamento-ia-y-agente-ia">Departamento IA y agente IA<a class="heading-anchor" href="#departamento-ia-y-agente-ia" aria-label="Enlace a Departamento IA y agente IA">#</a></h3>
 <p>Variables:</p>
-<pre class="env"><code>ROCKETCHAT_AI_DEPARTMENT_ID=
+<pre><code class="language-env">ROCKETCHAT_AI_DEPARTMENT_ID=
 ROCKETCHAT_AI_AGENT_USER_ID=
 ROCKETCHAT_ASSIGN_AI_AGENT_ON_CAPTURE=</code></pre>
 <p>Si <code>ROCKETCHAT_ASSIGN_AI_AGENT_ON_CAPTURE=true</code>, cuando Laravel crea la conversacion local intenta transferir/asignar la sala con <code>livechat/room.forward</code>.</p>
 <p><code>ROCKETCHAT_AI_AGENT_USER_ID</code> debe ser el <code>_id</code> interno del usuario Rocket.Chat, no necesariamente el username visible.</p>
-<h2 id="configuracion-rocketchat-esperada">Configuracion Rocket.Chat esperada<a aria-label="Enlace a Configuracion Rocket.Chat esperada" class="heading-anchor" href="#configuracion-rocketchat-esperada">#</a></h2>
-<ol type="1">
+<h2 id="configuracion-rocket-chat-esperada">Configuracion Rocket.Chat esperada<a class="heading-anchor" href="#configuracion-rocket-chat-esperada" aria-label="Enlace a Configuracion Rocket.Chat esperada">#</a></h2>
+<ol>
 <li>Crear usuario bot o usuario operativo que publique respuestas IA.</li>
 <li>Darle rol de Livechat/Omnichannel Agent.</li>
 <li>Agregarlo al departamento inicial de IA.</li>
@@ -185,46 +179,42 @@ ROCKETCHAT_ASSIGN_AI_AGENT_ON_CAPTURE=</code></pre>
 <li>Configurar departamento humano para handoff.</li>
 <li>Verificar que el usuario/token pueda leer historial, publicar y transferir.</li>
 </ol>
-<h2 id="configuracion-de-polling">Configuracion de polling<a aria-label="Enlace a Configuracion de polling" class="heading-anchor" href="#configuracion-de-polling">#</a></h2>
-<p>Variables recomendadas para evitar rate limit:</p>
-<pre class="env"><code>ROCKETCHAT_POLLING_ENABLED=true
+<h2 id="configuracion-de-webhook">Configuracion de webhook<a class="heading-anchor" href="#configuracion-de-webhook" aria-label="Enlace a Configuracion de webhook">#</a></h2>
+<p>Variable requerida para aceptar llamadas externas:</p>
+<pre><code class="language-env">ROCKETCHAT_WEBHOOK_TOKEN=
+ROCKETCHAT_WEBHOOK_QUEUE_CONNECTION=redis
+ROCKETCHAT_WEBHOOK_QUEUE=default</code></pre>
+<p>Endpoint Laravel:</p>
+<pre><code class="language-text">POST /api/rocketchat/webhook</code></pre>
+<p>En OpenShift configurar Rocket.Chat con la URL publica:</p>
+<pre><code class="language-text">https://&lt;url-publica-openshift&gt;/api/rocketchat/webhook</code></pre>
+<p>En Rocket.Chat ir a <code>Manage &gt; Omnichannel &gt; Webhooks</code>, configurar esa URL como <code>Webhook URL</code> y poner el mismo valor de <code>ROCKETCHAT_WEBHOOK_TOKEN</code> en <code>Secret Token</code>. Rocket.Chat envia ese token como header <code>X-RocketChat-Livechat-Token</code>.</p>
+<p>Tambien se acepta el token en <code>Authorization: Bearer</code>, <code>X-RocketChat-Webhook-Token</code>, <code>X-RocketChat-Webhook-Secret</code>, <code>X-RocketChat-Token</code>, <code>X-RocketChat-Livechat-Token</code>, <code>X-RocketChat-Livechat-Secret</code>, <code>X-Webhook-Token</code>, <code>X-Webhook-Secret</code>, <code>webhook_token</code>, <code>secret</code> o <code>token</code>.</p>
+<p>El webhook no usa la sesion CAS. La identidad de intranet viene de la conversacion ya capturada por <code>/chat/capture-room</code>/<code>/chat/sync</code> o de custom fields <code>intranetUserId</code> y <code>aiUserId</code>.</p>
+<p>El controller no invoca la IA directamente: encola <code>ProcessRocketChatWebhookJob</code> en Redis y responde <code>200</code> a Rocket.Chat. Para que el mensaje se procese debe haber un worker/Horizon activo consumiendo la cola configurada.</p>
+<h2 id="configuracion-de-polling">Configuracion de polling<a class="heading-anchor" href="#configuracion-de-polling" aria-label="Enlace a Configuracion de polling">#</a></h2>
+<p>El polling es fallback para local o contingencia. En OpenShift, con webhook funcionando, mantenerlo apagado salvo necesidad operativa puntual:</p>
+<pre><code class="language-env">ROCKETCHAT_POLLING_ENABLED=false
 ROCKETCHAT_POLLING_SLEEP_SECONDS=45
 ROCKETCHAT_POLLING_BATCH_SIZE=1
 ROCKETCHAT_POLLING_MESSAGE_COUNT=10</code></pre>
-<p>El polling es lento a proposito. Es la alternativa actual al webhook en ambientes donde Rocket.Chat no puede alcanzar la URL local de Laravel.</p>
-<h2 id="widget-y-archivos-publicos">Widget y archivos publicos<a aria-label="Enlace a Widget y archivos publicos" class="heading-anchor" href="#widget-y-archivos-publicos">#</a></h2>
+<p>Si se ejecuta <code>chat:poll-rocketchat --loop</code> mientras el webhook tambien procesa mensajes, ambos caminos comparten deduplicacion por <code>rocket_message_id</code>, pero se generan mas lecturas hacia Rocket.Chat. Usarlo en paralelo solo como contingencia temporal.</p>
+<h2 id="widget-y-archivos-publicos">Widget y archivos publicos<a class="heading-anchor" href="#widget-y-archivos-publicos" aria-label="Enlace a Widget y archivos publicos">#</a></h2>
 <p>El navegador carga:</p>
-<pre class="text"><code>public/js/chat.js
+<pre><code class="language-text">public/js/chat.js
 public/css/chat-rating.css</code></pre>
 <p>El codigo fuente equivalente esta en:</p>
-<pre class="text"><code>resources/js/chat.js</code></pre>
-<p>Si se modifica <code>resources/js/chat.js</code>, sincronizar tambien <code>public/js/chat.js</code> o ajustar el build para publicar el asset.</p>
-</div><p class="source-note">Fuente Markdown: <code>onboard/03-configuracion-y-autenticacion.md</code></p><nav class="pager" aria-label="Documentos anterior y siguiente">
-<a class="pager-link" href="../../docs/onboard/02-archivos-clave.html"><span>Anterior</span><strong>Archivos Clave</strong></a>
-<a class="pager-link next" href="../../docs/onboard/04-base-de-datos.html"><span>Siguiente</span><strong>Base De Datos</strong></a>
-</nav>
+<pre><code class="language-text">resources/js/chat.js</code></pre>
+<p>Si se modifica <code>resources/js/chat.js</code>, sincronizar tambien <code>public/js/chat.js</code> o ajustar el build para publicar el asset.</p></div><p class="source-note">Fuente: <a href="../../docs/rocketchat-onboarding/03-configuracion-y-autenticacion.md"><code>docs/rocketchat-onboarding/03-configuracion-y-autenticacion.md</code></a></p><nav class="pager" aria-label="Lectura anterior y siguiente"><a class="pager-link" href="02-archivos-clave.html"><span>Anterior</span><strong>Archivos clave</strong></a><a class="pager-link next" href="04-base-de-datos.html"><span>Siguiente</span><strong>Base de datos</strong></a></nav>
         </article>
-
         <aside class="toc-panel" aria-label="Índice de secciones">
           <div class="toc-sticky">
             <h2>En esta página</h2>
-            <ol class="toc-list">
-<li class="toc-level-2"><a href="#regla-de-seguridad">Regla de seguridad</a></li>
-<li class="toc-level-2"><a href="#variables-de-entorno-actuales">Variables de entorno actuales</a></li>
-<li class="toc-level-2"><a href="#autenticacion-intranet">Autenticacion intranet</a></li>
-<li class="toc-level-2"><a href="#autenticacion-api-ia">Autenticacion API IA</a></li>
-<li class="toc-level-2"><a href="#autenticacion-rocketchat">Autenticacion Rocket.Chat</a></li>
-<li class="toc-level-2"><a href="#departamentos-rocketchat">Departamentos Rocket.Chat</a></li>
-<li class="toc-level-3"><a href="#departamento-inicial">Departamento inicial</a></li>
-<li class="toc-level-3"><a href="#departamento-humano">Departamento humano</a></li>
-<li class="toc-level-3"><a href="#departamento-ia-y-agente-ia">Departamento IA y agente IA</a></li>
-<li class="toc-level-2"><a href="#configuracion-rocketchat-esperada">Configuracion Rocket.Chat esperada</a></li>
-<li class="toc-level-2"><a href="#configuracion-de-polling">Configuracion de polling</a></li>
-<li class="toc-level-2"><a href="#widget-y-archivos-publicos">Widget y archivos publicos</a></li>
-</ol>
+            <ol class="toc-list"><li class="toc-level-2"><a href="#regla-de-seguridad">Regla de seguridad</a></li><li class="toc-level-2"><a href="#variables-de-entorno-actuales">Variables de entorno actuales</a></li><li class="toc-level-2"><a href="#autenticacion-intranet">Autenticacion intranet</a></li><li class="toc-level-2"><a href="#autenticacion-api-ia">Autenticacion API IA</a></li><li class="toc-level-2"><a href="#autenticacion-rocket-chat">Autenticacion Rocket.Chat</a></li><li class="toc-level-2"><a href="#departamentos-rocket-chat">Departamentos Rocket.Chat</a></li><li class="toc-level-3"><a href="#departamento-inicial">Departamento inicial</a></li><li class="toc-level-3"><a href="#departamento-humano">Departamento humano</a></li><li class="toc-level-3"><a href="#departamento-ia-y-agente-ia">Departamento IA y agente IA</a></li><li class="toc-level-2"><a href="#configuracion-rocket-chat-esperada">Configuracion Rocket.Chat esperada</a></li><li class="toc-level-2"><a href="#configuracion-de-webhook">Configuracion de webhook</a></li><li class="toc-level-2"><a href="#configuracion-de-polling">Configuracion de polling</a></li><li class="toc-level-2"><a href="#widget-y-archivos-publicos">Widget y archivos publicos</a></li></ol>
           </div>
         </aside>
       </main>
+      <footer class="site-footer">Documentación interna del módulo Rocket.Chat + IA</footer>
     </div>
   </div>
 </body>
